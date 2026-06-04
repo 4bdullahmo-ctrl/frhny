@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة الميزانية - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .budget-page { padding-top: 90px; padding-bottom: 60px; }
+    .budget-hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      text-align: center;
+      color: white;
+      margin-bottom: 32px;
+    }
+    .budget-hero h2 { color: white; margin-bottom: 8px; }
+    .budget-hero p { color: rgba(255,255,255,0.8); }
+    .total-budget-row {
+      background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .total-budget-icon { font-size: 2rem; }
+    .total-budget-label { font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .chart-donut {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--primary) 0% 28%,
+        var(--accent) 28% 47%,
+        var(--secondary) 47% 61%,
+        #7ec8a8 61% 75%,
+        #c4a3e0 75% 87%,
+        var(--gray-border) 87% 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 0 auto;
+    }
+    .chart-donut::after {
+      content: '';
+      width: 90px;
+      height: 90px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+    }
+    .chart-legend { display: flex; flex-direction: column; gap: 8px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="vendors.html">مزودو الخدمات</a>
+        <a href="planner.html">منظم الأعراس</a>
+        <a href="budget.html" class="active">حاسبة الميزانية</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="budget.html">الميزانية</a>
+  <div class="mobile-nav-actions"><a href="login.html" class="btn btn-outline btn-sm">دخول</a></div>
+</div>
+
+<div class="budget-page">
+  <div class="container" style="max-width:1000px;">
+
+    <!-- Hero -->
+    <div class="budget-hero">
+      <div style="font-size:2.5rem;margin-bottom:12px;">💰</div>
+      <h2>حاسبة ميزانية الزفاف</h2>
+      <p>خصص ميزانيتك لكل خدمة واحصل على ملخص فوري للإجمالي والمتبقي</p>
+    </div>
+
+    <!-- Total Budget Input -->
+    <div class="total-budget-row">
+      <div class="total-budget-icon">🎯</div>
+      <div style="flex:1;">
+        <div class="total-budget-label">الميزانية الكلية المتاحة</div>
+        <input type="number" id="totalBudget" class="form-input"
+          style="font-size:1.4rem;font-weight:800;border:none;background:transparent;color:var(--primary-dark);padding:0;width:100%;"
+          placeholder="50,000" value="50000">
+      </div>
+      <div style="font-size:0.88rem;color:var(--primary-dark);font-weight:700;">دينار عراقي</div>
+    </div>
+
+    <!-- Budget Inputs Grid -->
+    <div class="budget-grid">
+
+      <div class="budget-input-card">
+        <label><span>🏛️</span> قاعة الأعراس</label>
+        <input type="number" id="hall" class="form-input" placeholder="0" value="12000">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 8,000 - 20,000 دينار</div>
+      </div>
+
+      <div class="budget-input-card">
+        <label><span>📸</span> التصوير والفيديو</label>
+        <input type="number" id="photo" class="form-input" placeholder="0" value="5000">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 3,000 - 10,000 دينار</div>
+      </div>
+
+      <div class="budget-input-card">
+        <label><span>🌸</span> الديكور والأزهار</label>
+        <input type="number" id="deco" class="form-input" placeholder="0" value="8000">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 4,000 - 12,000,000 دينار</div>
+      </div>
+
+      <div class="budget-input-card">
+        <label><span>💄</span> صالون التجميل</label>
+        <input type="number" id="salon" class="form-input" placeholder="0" value="3500">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 2,000 - 2,500,000 دينار</div>
+      </div>
+
+      <div class="budget-input-card">
+        <label><span>🍽️</span> الضيافة والطعام</label>
+        <input type="number" id="food" class="form-input" placeholder="0" value="7000">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 5,000 - 20,000 دينار</div>
+      </div>
+
+      <div class="budget-input-card">
+        <label><span>🎵</span> DJ والموسيقى</label>
+        <input type="number" id="music" class="form-input" placeholder="0" value="3000">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 1,500 - 2,000,000 دينار</div>
+      </div>
+
+      <div class="budget-input-card">
+        <label><span>👗</span> فستان / بدلة الزفاف</label>
+        <input type="number" id="dress" class="form-input" placeholder="0" value="6000">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 3,000 - 12,000,000 دينار</div>
+      </div>
+
+      <div class="budget-input-card">
+        <label><span>🚗</span> سيارة الزفاف</label>
+        <input type="number" id="car" class="form-input" placeholder="0" value="3000">
+        <div style="font-size:0.75rem;color:var(--gray);margin-top:6px;">متوسط السوق: 1,000 - 2,000,000 دينار</div>
+      </div>
+
+    </div>
+
+    <!-- Extra fields -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px;">
+      <div class="budget-input-card">
+        <label><span>🎂</span> كيك الزفاف</label>
+        <input type="number" class="form-input" placeholder="0">
+      </div>
+      <div class="budget-input-card">
+        <label><span>👑</span> الكوشة</label>
+        <input type="number" class="form-input" placeholder="0">
+      </div>
+      <div class="budget-input-card">
+        <label><span>📋</span> منظم الحفل</label>
+        <input type="number" class="form-input" placeholder="0">
+      </div>
+    </div>
+
+    <!-- Calculate Button -->
+    <div style="text-align:center;margin-bottom:28px;">
+      <button id="calcBudget" class="btn btn-primary btn-lg" style="padding:16px 48px;">
+        <i class="fa fa-calculator"></i>
+        احسب الميزانية
+      </button>
+      <button class="btn btn-outline btn-lg" style="margin-right:12px;" onclick="resetBudget()">
+        <i class="fa fa-refresh"></i> إعادة تعيين
+      </button>
+    </div>
+
+    <!-- Result Card -->
+    <div id="budgetResult" style="display:none;">
+      <div class="budget-result">
+        <h3>ملخص الميزانية</h3>
+        <div class="budget-result-grid">
+          <div class="budget-result-item">
+            <div class="label">🎯 الميزانية الكلية</div>
+            <div class="amount" id="res-budget">20,000,000 دينار</div>
+          </div>
+          <div class="budget-result-item">
+            <div class="label">💸 إجمالي المصروف</div>
+            <div class="amount" id="res-total">0 دينار</div>
+          </div>
+          <div class="budget-result-item">
+            <div class="label">✅ المتبقي</div>
+            <div class="amount" id="res-remaining">0 دينار</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distribution Chart (Visual) -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;">
+        <div class="dashboard-card">
+          <h4 style="margin-bottom:20px;color:var(--dark);">توزيع الميزانية</h4>
+          <div class="chart-donut"></div>
+        </div>
+        <div class="dashboard-card">
+          <h4 style="margin-bottom:16px;color:var(--dark);">تفاصيل التوزيع</h4>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div><span style="flex:1;">🏛️ القاعة</span><strong>5,000,000 دينار</strong></div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div><span style="flex:1;">🌸 الديكور</span><strong>3,300,000 دينار</strong></div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--secondary)"></div><span style="flex:1;">👗 الفستان</span><strong>2,500,000 دينار</strong></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#7ec8a8"></div><span style="flex:1;">🍽️ الضيافة</span><strong>3,000,000 دينار</strong></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#c4a3e0"></div><span style="flex:1;">📸 التصوير</span><strong>2,000,000 دينار</strong></div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--gray-border)"></div><span style="flex:1;">أخرى</span><strong>4,000,000 دينار</strong></div>
+          </div>
+          <div class="mt-16" style="padding-top:16px;border-top:1px solid var(--gray-border);">
+            <a href="services.html" class="btn btn-primary btn-full btn-sm">
+              <i class="fa fa-search"></i> احجز الخدمات الآن
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="dashboard-card" style="margin-top:24px;">
+        <h4 style="margin-bottom:16px;color:var(--dark);display:flex;align-items:center;gap:8px;">
+          <i class="fa fa-lightbulb-o" style="color:var(--accent)"></i> نصائح لتوفير الميزانية
+        </h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:0.85rem;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:var(--success);font-size:1rem;flex-shrink:0;">✓</span>
+            <p style="color:var(--dark-2);">احجز في غير موسم الذروة للحصول على أسعار أفضل</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:var(--success);font-size:1rem;flex-shrink:0;">✓</span>
+            <p style="color:var(--dark-2);">قارن بين ثلاثة مزودين على الأقل قبل الحجز</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:var(--success);font-size:1rem;flex-shrink:0;">✓</span>
+            <p style="color:var(--dark-2);">احجز مبكراً للحصول على أفضل الأسعار والتوفر</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:var(--success);font-size:1rem;flex-shrink:0;">✓</span>
+            <p style="color:var(--dark-2);">اطلب الباقات الشاملة فهي أكثر توفيراً من الخدمات المنفردة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a><p class="footer-desc">المنصة الأولى لخدمات الأعراس.</p></div>
+      <div class="footer-col"><h5>روابط</h5><div class="footer-links"><a href="services.html">الخدمات</a><a href="planner.html">المنظم</a></div></div>
+      <div class="footer-col"><h5>عن المنصة</h5><div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></div></div>
+      <div class="footer-col"><h5>تواصل</h5><div class="footer-links"><a href="#">0770-000-0000</a></div></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span>© 2026 حفلاتي</span><span>صُنع بـ ❤️ في العراق</span></div></div></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  function resetBudget() {
+    document.querySelectorAll('.budget-input-card input').forEach(i => i.value = '');
+    document.getElementById('totalBudget').value = '';
+    const res = document.getElementById('budgetResult');
+    res.style.display = 'none';
+  }
+</script>
+</body>
+</html>
+
+

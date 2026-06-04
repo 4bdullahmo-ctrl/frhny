@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .checklist-mini { display: flex; flex-direction: column; gap: 8px; }
+    .checklist-mini-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--dark-2); }
+    .checklist-mini-item .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dot-done { background: var(--success); }
+    .dot-pending { background: var(--gray-border); }
+    .booking-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-border); }
+    .booking-row:last-child { border-bottom: none; }
+    .booking-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--gray-light); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .booking-info { flex: 1; }
+    .booking-info h5 { font-size: 0.9rem; color: var(--dark); margin-bottom: 3px; }
+    .booking-info span { font-size: 0.78rem; color: var(--gray); }
+    .mini-vendor-card { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--gray-border); background: var(--bg); }
+    .mini-vendor-avatar { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg,var(--secondary),var(--primary)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .mini-vendor-info h5 { font-size: 0.85rem; color: var(--dark); margin-bottom: 2px; }
+    .mini-vendor-info span { font-size: 0.75rem; color: var(--gray); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">💍</div>
+        <div class="logo-text">
+          <span class="logo-ar">حفلاتي</span>
+          <span class="logo-en">HAFLATI</span>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:12px;margin-right:auto;">
+        <button id="sidebarToggle" class="hamburger" style="display:flex;" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="avatar-sm">👤</div>
+          <span style="font-size:0.88rem;font-weight:600;color:var(--dark);">أحمد العتيبي</span>
+        </div>
+        <a href="login.html" class="btn btn-outline btn-sm"><i class="fa fa-sign-out"></i> خروج</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">👤</div>
+      <h4>أحمد العتيبي</h4>
+      <span>ahmed@example.com</span>
+      <div class="sidebar-role-badge role-user">مستخدم</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">الرئيسية</div>
+        <a href="user-dashboard.html" class="active"><i class="fa fa-home"></i> لوحة التحكم</a>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">خدماتي</div>
+        <a href="booking.html"><i class="fa fa-calendar-check-o"></i> حجوزاتي <span class="sidebar-badge">3</span></a>
+        <a href="favorites.html"><i class="fa fa-heart"></i> المفضلة</a>
+        <a href="chat.html"><i class="fa fa-comments"></i> الرسائل <span class="sidebar-badge">2</span></a>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">أدوات التخطيط</div>
+        <a href="planner.html"><i class="fa fa-list-ul"></i> منظم الأعراس</a>
+        <a href="budget.html"><i class="fa fa-calculator"></i> حاسبة الميزانية</a>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">الاستكشاف</div>
+        <a href="services.html"><i class="fa fa-th-large"></i> الخدمات</a>
+        <a href="vendors.html"><i class="fa fa-users"></i> مزودو الخدمات</a>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">الحساب</div>
+        <a href="#"><i class="fa fa-cog"></i> الإعدادات</a>
+        <a href="login.html"><i class="fa fa-sign-out"></i> تسجيل الخروج</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div>
+        <h2>مرحباً أحمد! 👋</h2>
+        <p>إليك ملخص حجوزاتك وتحضيرات حفلك</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <a href="services.html" class="btn btn-primary"><i class="fa fa-search"></i> استكشف الخدمات</a>
+        <a href="booking.html" class="btn btn-outline"><i class="fa fa-plus"></i> حجز جديد</a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon primary"><i class="fa fa-calendar-check-o"></i></div>
+        <div class="stat-info">
+          <h3>3</h3>
+          <p>حجوزات نشطة</p>
+          <div class="stat-trend trend-up"><i class="fa fa-arrow-up"></i> جديد هذا الشهر</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon secondary"><i class="fa fa-heart"></i></div>
+        <div class="stat-info">
+          <h3>12</h3>
+          <p>مفضلاتي</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success"><i class="fa fa-check-circle"></i></div>
+        <div class="stat-info">
+          <h3>62%</h3>
+          <p>نسبة إتمام المهام</p>
+          <div class="stat-trend trend-up"><i class="fa fa-arrow-up"></i> +8% هذا الأسبوع</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon danger"><i class="fa fa-money"></i></div>
+        <div class="stat-info">
+          <h3>18,500</h3>
+          <p>دينار المتبقي من الميزانية</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+
+      <!-- My Bookings -->
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-calendar-check-o" style="color:var(--primary)"></i> حجوزاتي</h4>
+          <a href="booking.html" class="btn btn-outline btn-sm">عرض الكل</a>
+        </div>
+        <div class="booking-row">
+          <div class="booking-icon">🏛️</div>
+          <div class="booking-info">
+            <h5>قاعة النخبة الملكية</h5>
+            <span>15 مارس 2027 · بغداد</span>
+          </div>
+          <span class="badge badge-success">مؤكد</span>
+        </div>
+        <div class="booking-row">
+          <div class="booking-icon">📸</div>
+          <div class="booking-info">
+            <h5>استوديو اللحظة الذهبية</h5>
+            <span>15 مارس 2027 · البصرة</span>
+          </div>
+          <span class="badge badge-warning">قيد المراجعة</span>
+        </div>
+        <div class="booking-row">
+          <div class="booking-icon">💄</div>
+          <div class="booking-info">
+            <h5>صالون لمسة جمال</h5>
+            <span>14 مارس 2027 · أربيل</span>
+          </div>
+          <span class="badge badge-primary">جديد</span>
+        </div>
+      </div>
+
+      <!-- Wedding Progress -->
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-tasks" style="color:var(--primary)"></i> تقدم التحضيرات</h4>
+          <a href="planner.html" class="btn btn-outline btn-sm">المنظم</a>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+            <span style="font-weight:600;color:var(--dark);">الإنجاز الكلي</span>
+            <span style="color:var(--primary);font-weight:700;">62%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" style="width:62%"></div>
+          </div>
+        </div>
+        <div class="checklist-mini">
+          <div class="checklist-mini-item"><div class="dot dot-done"></div>حجز قاعة الأعراس</div>
+          <div class="checklist-mini-item"><div class="dot dot-done"></div>التعاقد مع المصور</div>
+          <div class="checklist-mini-item"><div class="dot dot-done"></div>اختيار فستان الزفاف</div>
+          <div class="checklist-mini-item"><div class="dot dot-done"></div>حجز سيارة الزفاف</div>
+          <div class="checklist-mini-item"><div class="dot dot-pending"></div>تحديد قائمة المدعوين</div>
+          <div class="checklist-mini-item"><div class="dot dot-pending"></div>حجز خدمة التجميل</div>
+          <div class="checklist-mini-item"><div class="dot dot-pending"></div>ترتيب خدمة الضيافة</div>
+        </div>
+        <div class="mt-16">
+          <a href="planner.html" class="btn btn-primary btn-full btn-sm">إدارة المهام</a>
+        </div>
+      </div>
+
+      <!-- Budget Summary -->
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-calculator" style="color:var(--primary)"></i> ملخص الميزانية</h4>
+          <a href="budget.html" class="btn btn-outline btn-sm">التفاصيل</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+          <div style="text-align:center;padding:12px;background:var(--gray-light);border-radius:10px;">
+            <div style="font-size:1.1rem;font-weight:800;color:var(--primary);">50,000</div>
+            <div style="font-size:0.72rem;color:var(--gray);">الميزانية</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:rgba(192,57,43,0.06);border-radius:10px;">
+            <div style="font-size:1.1rem;font-weight:800;color:var(--danger);">31,500</div>
+            <div style="font-size:0.72rem;color:var(--gray);">المصروف</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:rgba(45,122,79,0.06);border-radius:10px;">
+            <div style="font-size:1.1rem;font-weight:800;color:var(--success);">18,500</div>
+            <div style="font-size:0.72rem;color:var(--gray);">المتبقي</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem;">
+          <div style="display:flex;justify-content:space-between;"><span>🏛️ القاعة</span><span style="font-weight:700;">5,000,000 دينار</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>📸 التصوير</span><span style="font-weight:700;">2,000,000 دينار</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🌸 الديكور</span><span style="font-weight:700;">3,300,000 دينار</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>💄 التجميل</span><span style="font-weight:700;">1,500,000 دينار</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🚗 السيارة</span><span style="font-weight:700;">1,300,000 دينار</span></div>
+        </div>
+      </div>
+
+      <!-- Favorite Vendors -->
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-heart" style="color:var(--danger)"></i> المفضلة</h4>
+          <a href="favorites.html" class="btn btn-outline btn-sm">عرض الكل</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="mini-vendor-card">
+            <div class="mini-vendor-avatar">🏛️</div>
+            <div class="mini-vendor-info">
+              <h5>قاعة النخبة الملكية</h5>
+              <span>قاعة أعراس · بغداد · ★ 4.9</span>
+            </div>
+            <a href="service-details.html" class="btn btn-outline btn-sm">عرض</a>
+          </div>
+          <div class="mini-vendor-card">
+            <div class="mini-vendor-avatar">📸</div>
+            <div class="mini-vendor-info">
+              <h5>استوديو اللحظة الذهبية</h5>
+              <span>تصوير · البصرة · ★ 4.8</span>
+            </div>
+            <a href="service-details.html" class="btn btn-outline btn-sm">عرض</a>
+          </div>
+          <div class="mini-vendor-card">
+            <div class="mini-vendor-avatar">🌸</div>
+            <div class="mini-vendor-info">
+              <h5>أحلام الديكور</h5>
+              <span>ديكور · مكة · ★ 5.0</span>
+            </div>
+            <a href="service-details.html" class="btn btn-outline btn-sm">عرض</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Messages Preview -->
+    <div class="dashboard-card mt-24">
+      <div class="dashboard-card-header">
+        <h4><i class="fa fa-comments" style="color:var(--primary)"></i> الرسائل الأخيرة</h4>
+        <a href="chat.html" class="btn btn-outline btn-sm">فتح المحادثات</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--gray-border);">
+          <div class="avatar-sm">🏛️</div>
+          <div style="flex:1;">
+            <div style="font-size:0.88rem;font-weight:700;color:var(--dark);">قاعة النخبة الملكية</div>
+            <div style="font-size:0.78rem;color:var(--gray);">شكراً لاختياركم لقاعتنا! سنتواصل معكم قريباً للتأكيد.</div>
+          </div>
+          <div style="font-size:0.72rem;color:var(--gray);">منذ ساعة</div>
+          <span class="chat-unread">2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--gray-border);">
+          <div class="avatar-sm">📸</div>
+          <div style="flex:1;">
+            <div style="font-size:0.88rem;font-weight:700;color:var(--dark);">استوديو اللحظة الذهبية</div>
+            <div style="font-size:0.78rem;color:var(--gray);">يمكنكم زيارة الاستوديو لمشاهدة أعمالنا السابقة</div>
+          </div>
+          <div style="font-size:0.72rem;color:var(--gray);">أمس</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

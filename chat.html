@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المحادثات - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+      <div style="display:flex;align-items:center;gap:10px;margin-right:auto;">
+        <a href="user-dashboard.html" class="btn btn-outline btn-sm"><i class="fa fa-arrow-right"></i> لوحة التحكم</a>
+        <a href="login.html" class="btn btn-outline btn-sm"><i class="fa fa-sign-out"></i> خروج</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="chat-layout">
+
+  <!-- Chat Sidebar -->
+  <div class="chat-sidebar">
+    <div class="chat-sidebar-header">
+      <h4><i class="fa fa-comments" style="color:var(--primary)"></i> المحادثات</h4>
+      <div class="chat-search">
+        <span class="chat-search-icon"><i class="fa fa-search"></i></span>
+        <input type="text" placeholder="بحث...">
+      </div>
+    </div>
+    <div class="chat-list">
+
+      <div class="chat-item active">
+        <div class="chat-item-avatar">🏛️</div>
+        <div class="chat-item-info">
+          <div class="chat-item-name">قاعة النخبة الملكية</div>
+          <div class="chat-item-preview">شكراً لاختياركم لقاعتنا...</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div class="chat-item-time">10:30</div>
+          <div class="chat-unread">2</div>
+        </div>
+      </div>
+
+      <div class="chat-item">
+        <div class="chat-item-avatar">📸</div>
+        <div class="chat-item-info">
+          <div class="chat-item-name">استوديو اللحظة الذهبية</div>
+          <div class="chat-item-preview">يمكنكم زيارة الاستوديو...</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div class="chat-item-time">أمس</div>
+        </div>
+      </div>
+
+      <div class="chat-item">
+        <div class="chat-item-avatar">💄</div>
+        <div class="chat-item-info">
+          <div class="chat-item-name">صالون لمسة جمال</div>
+          <div class="chat-item-preview">نعم، لدينا باقة العرائس...</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div class="chat-item-time">الإثنين</div>
+        </div>
+      </div>
+
+      <div class="chat-item">
+        <div class="chat-item-avatar">🌸</div>
+        <div class="chat-item-info">
+          <div class="chat-item-name">أحلام الديكور</div>
+          <div class="chat-item-preview">سنرسل لك العروض قريباً</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div class="chat-item-time">الأحد</div>
+        </div>
+      </div>
+
+      <div class="chat-item">
+        <div class="chat-item-avatar">🚗</div>
+        <div class="chat-item-info">
+          <div class="chat-item-name">VIP السيارات</div>
+          <div class="chat-item-preview">السيارة متاحة في التاريخ</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div class="chat-item-time">السبت</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Chat Main -->
+  <div class="chat-main">
+    <div class="chat-main-header">
+      <div class="chat-item-avatar" style="width:44px;height:44px;">🏛️</div>
+      <div class="chat-vendor-info">
+        <h4>قاعة النخبة الملكية</h4>
+        <span>متصل الآن</span>
+      </div>
+      <div style="margin-right:auto;display:flex;gap:8px;">
+        <button class="btn btn-outline btn-sm"><i class="fa fa-phone"></i></button>
+        <a href="service-details.html" class="btn btn-outline btn-sm"><i class="fa fa-eye"></i> عرض الملف</a>
+        <a href="booking.html" class="btn btn-primary btn-sm"><i class="fa fa-calendar-plus-o"></i> احجز</a>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" id="chatMessages">
+
+      <!-- Date label -->
+      <div style="text-align:center;"><span style="background:var(--gray-light);padding:4px 14px;border-radius:50px;font-size:0.75rem;color:var(--gray);">اليوم</span></div>
+
+      <div class="msg received">
+        <div class="chat-item-avatar" style="width:36px;height:36px;font-size:0.9rem;">🏛️</div>
+        <div>
+          <div class="msg-bubble">مرحباً! شكراً لتواصلكم مع قاعة النخبة الملكية. كيف يمكنني مساعدتكم؟ 😊</div>
+          <div class="msg-time">10:00</div>
+        </div>
+      </div>
+
+      <div class="msg sent">
+        <div>
+          <div class="msg-bubble">السلام عليكم! أريد الاستفسار عن حجز القاعة لحفل زفاف في مارس 2027</div>
+          <div class="msg-time">10:05</div>
+        </div>
+      </div>
+
+      <div class="msg received">
+        <div class="chat-item-avatar" style="width:36px;height:36px;font-size:0.9rem;">🏛️</div>
+        <div>
+          <div class="msg-bubble">بكل سرور! القاعة متاحة في معظم أيام مارس 2027. هل لديكم تاريخ محدد في ذهنكم؟ يمكننا التحقق من التوفر فوراً.</div>
+          <div class="msg-time">10:08</div>
+        </div>
+      </div>
+
+      <div class="msg sent">
+        <div>
+          <div class="msg-bubble">نفكر في 15 مارس 2027. ما هي الباقات المتاحة وأسعارها؟</div>
+          <div class="msg-time">10:12</div>
+        </div>
+      </div>
+
+      <div class="msg received">
+        <div class="chat-item-avatar" style="width:36px;height:36px;font-size:0.9rem;">🏛️</div>
+        <div>
+          <div class="msg-bubble">
+            ممتاز! 15 مارس متاح ✅<br><br>
+            لدينا 3 باقات:<br>
+            🥉 <strong>الأساسية:</strong> 1,500,000 دينار (4 ساعات - 150 ضيف)<br>
+            🥈 <strong>الفضية:</strong> 2,700,000 دينار (6 ساعات - 250 ضيف)<br>
+            🥇 <strong>الذهبية:</strong> 4,500,000 دينار (10 ساعات - 500 ضيف + ديكور شامل)
+          </div>
+          <div class="msg-time">10:15</div>
+        </div>
+      </div>
+
+      <div class="msg sent">
+        <div>
+          <div class="msg-bubble">رائع! أريد الباقة الذهبية. هل يمكنني حجزها من المنصة مباشرة؟</div>
+          <div class="msg-time">10:20</div>
+        </div>
+      </div>
+
+      <div class="msg received">
+        <div class="chat-item-avatar" style="width:36px;height:36px;font-size:0.9rem;">🏛️</div>
+        <div>
+          <div class="msg-bubble">بالتأكيد! يمكنك الحجز مباشرة من صفحة الخدمة أو من الرابط أدناه. سيصلك تأكيد خلال 24 ساعة. 🎉</div>
+          <div class="msg-time">10:28</div>
+        </div>
+      </div>
+
+      <div class="msg received">
+        <div class="chat-item-avatar" style="width:36px;height:36px;font-size:0.9rem;">🏛️</div>
+        <div>
+          <div class="msg-bubble">شكراً لاختياركم لقاعتنا! سيسعدنا خدمتكم في هذا اليوم الجميل 💍</div>
+          <div class="msg-time">10:30</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <button style="width:36px;height:36px;background:none;border:none;color:var(--gray);cursor:pointer;font-size:1.1rem;">😊</button>
+      <button style="width:36px;height:36px;background:none;border:none;color:var(--gray);cursor:pointer;font-size:1rem;"><i class="fa fa-paperclip"></i></button>
+      <input type="text" id="chatInput" class="chat-input" placeholder="اكتب رسالتك هنا...">
+      <button class="chat-send-btn" id="sendBtn">
+        <i class="fa fa-send" style="transform:scaleX(-1);"></i>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طلب حجز - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html" class="active">الخدمات</a>
+        <a href="vendors.html">مزودو الخدمات</a>
+        <a href="planner.html">منظم الأعراس</a>
+        <a href="budget.html">حاسبة الميزانية</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a>
+  <div class="mobile-nav-actions"><a href="login.html" class="btn btn-outline btn-sm">دخول</a><a href="login.html" class="btn btn-primary btn-sm">ابدأ</a></div>
+</div>
+
+<div class="booking-page">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div style="margin-bottom:28px;font-size:0.82rem;color:var(--gray);display:flex;align-items:center;gap:6px;">
+      <a href="index.html" style="color:var(--primary);">الرئيسية</a>
+      <i class="fa fa-angle-left"></i>
+      <a href="service-details.html" style="color:var(--primary);">قاعة النخبة الملكية</a>
+      <i class="fa fa-angle-left"></i>
+      <span>طلب حجز</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start;max-width:1000px;margin:0 auto;">
+
+      <!-- Booking Form -->
+      <div class="booking-form-card">
+        <h2>طلب حجز</h2>
+        <p class="form-header-sub">قاعة النخبة الملكية · بغداد</p>
+        <div class="divider"></div>
+
+        <form id="bookingForm" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="b_name">الاسم الكامل *</label>
+              <div class="input-group">
+                <i class="fa fa-user input-icon"></i>
+                <input type="text" id="b_name" class="form-input" placeholder="أحمد محمد العتيبي" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="b_phone">رقم الجوال *</label>
+              <div class="input-group">
+                <i class="fa fa-phone input-icon"></i>
+                <input type="tel" id="b_phone" class="form-input" placeholder="07XX-XXX-XXXX" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="b_email">البريد الإلكتروني</label>
+            <div class="input-group">
+              <i class="fa fa-envelope input-icon"></i>
+              <input type="email" id="b_email" class="form-input" placeholder="example@email.com">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="b_date">تاريخ حفل الزفاف *</label>
+              <div class="input-group">
+                <i class="fa fa-calendar input-icon"></i>
+                <input type="date" id="b_date" class="form-input" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="b_city">المدينة *</label>
+              <div class="input-group">
+                <i class="fa fa-map-marker input-icon"></i>
+                <select id="b_city" class="form-input" required>
+                  <option value="">اختر المدينة</option>
+                  <option>بغداد</option>
+                  <option>البصرة</option>
+                  <option>أربيل</option>
+                  <option>النجف</option>
+                  <option>كربلاء</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="b_service">نوع الخدمة</label>
+            <div class="input-group">
+              <i class="fa fa-tag input-icon"></i>
+              <select id="b_service" class="form-input">
+                <option>قاعة أعراس</option>
+                <option>الباقة الذهبية الكاملة</option>
+                <option>الباقة الفضية</option>
+                <option>الباقة الأساسية</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="b_guests">عدد المدعوين التقريبي</label>
+            <div class="input-group">
+              <i class="fa fa-users input-icon"></i>
+              <select id="b_guests" class="form-input">
+                <option>أقل من 100 ضيف</option>
+                <option>100 - 200 ضيف</option>
+                <option>200 - 350 ضيف</option>
+                <option selected>350 - 500 ضيف</option>
+                <option>أكثر من 500 ضيف</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="b_notes">ملاحظات إضافية</label>
+            <textarea id="b_notes" class="form-input" rows="4" placeholder="أي تفاصيل إضافية أو طلبات خاصة تود إضافتها..."></textarea>
+          </div>
+
+          <div style="margin-bottom:20px;padding:14px;background:var(--gray-light);border-radius:var(--radius-sm);font-size:0.83rem;">
+            <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;color:var(--dark-2);">
+              <input type="checkbox" required style="margin-top:3px;accent-color:var(--primary);">
+              أوافق على <a href="#" style="color:var(--primary);font-weight:600;">شروط الاستخدام</a>
+              و<a href="#" style="color:var(--primary);font-weight:600;">سياسة الخصوصية</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            <i class="fa fa-send"></i>
+            إرسال طلب الحجز
+          </button>
+        </form>
+
+        <!-- Success Message -->
+        <div class="success-card" id="bookingSuccess">
+          <div class="success-icon"><i class="fa fa-check-circle"></i></div>
+          <h3>تم إرسال طلبك بنجاح! 🎉</h3>
+          <p style="margin-top:10px;">
+            شكراً لك! سيتواصل معك مزود الخدمة خلال ساعات قليلة لتأكيد الحجز.
+            يمكنك متابعة حالة طلبك من لوحة التحكم.
+          </p>
+          <div style="margin-top:20px;padding:14px;background:rgba(45,122,79,0.06);border-radius:var(--radius-sm);font-size:0.85rem;color:var(--dark-2);">
+            <strong>رقم الطلب:</strong> #HF-2026-005<br>
+            <strong>التاريخ:</strong> سيتم تحديده بعد التأكيد
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;">
+            <a href="user-dashboard.html" class="btn btn-primary">عرض لوحة التحكم</a>
+            <a href="chat.html" class="btn btn-outline">تواصل مع المزود</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div>
+        <div class="booking-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--gray-border);">
+            <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--secondary),var(--primary));display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏛️</div>
+            <div>
+              <h5 style="color:var(--dark);margin-bottom:3px;">قاعة النخبة الملكية</h5>
+              <div style="font-size:0.78rem;color:var(--gray);">بغداد - الكرادة</div>
+              <div style="font-size:0.78rem;color:#f5a623;">★★★★★ 4.9</div>
+            </div>
+          </div>
+          <div style="font-size:0.85rem;color:var(--dark-2);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span>الباقة المختارة</span>
+              <strong>الذهبية</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span>المدة</span>
+              <strong>10 ساعات</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span>السعة</span>
+              <strong>حتى 500 ضيف</strong>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem;">
+            <span>سعر الباقة</span><span>4,500,000 دينار</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.85rem;">
+            <span>رسوم الخدمة (5%)</span><span>225,000 دينار</span>
+          </div>
+          <div class="divider"></div>
+          <div style="display:flex;justify-content:space-between;font-size:1rem;font-weight:800;color:var(--primary);">
+            <span>الإجمالي</span><span>4,750,000 دينار</span>
+          </div>
+        </div>
+
+        <div class="booking-card" style="margin-top:16px;">
+          <h5 style="margin-bottom:14px;color:var(--dark);font-size:0.9rem;display:flex;align-items:center;gap:8px;">
+            <i class="fa fa-shield" style="color:var(--success);"></i>
+            ضمان حفلاتي
+          </h5>
+          <div style="font-size:0.8rem;color:var(--gray);line-height:2;">
+            <div>✓ دفع آمن ومشفر</div>
+            <div>✓ إلغاء مجاني حتى 14 يوم</div>
+            <div>✓ دعم عملاء على مدار الساعة</div>
+            <div>✓ ضمان استرداد كامل في حال الإلغاء</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a><p class="footer-desc">المنصة الأولى لخدمات الأعراس.</p></div>
+      <div class="footer-col"><h5>روابط</h5><div class="footer-links"><a href="services.html">الخدمات</a><a href="vendors.html">المزودون</a></div></div>
+      <div class="footer-col"><h5>عن المنصة</h5><div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></div></div>
+      <div class="footer-col"><h5>تواصل</h5><div class="footer-links"><a href="#">0770-000-0000</a></div></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span>© 2026 حفلاتي</span><span>صُنع بـ ❤️ في العراق</span></div></div></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

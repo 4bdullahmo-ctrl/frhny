@@ -1,0 +1,481 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المدير - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .admin-sidebar { background: var(--dark); }
+    .admin-sidebar .sidebar-nav a { color: rgba(255,255,255,0.7); }
+    .admin-sidebar .sidebar-nav a:hover,
+    .admin-sidebar .sidebar-nav a.active { background: rgba(122,79,60,0.25); color: var(--secondary-light); }
+    .admin-sidebar .sidebar-nav-label { color: rgba(255,255,255,0.35); }
+    .admin-sidebar .sidebar-user { border-bottom-color: rgba(255,255,255,0.08); }
+    .admin-sidebar .sidebar-user h4 { color: white; }
+    .admin-sidebar .sidebar-user span { color: rgba(255,255,255,0.5); }
+    .chart-bar-group { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 16px; }
+    .chart-bar { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(to top, var(--primary), var(--accent)); min-height: 10px; position: relative; cursor: pointer; transition: opacity 0.2s; }
+    .chart-bar:hover { opacity: 0.8; }
+    .chart-bar-label { font-size: 0.68rem; color: var(--gray); text-align: center; margin-top: 6px; }
+    .chart-labels { display: flex; gap: 8px; }
+    .chart-labels > div { flex: 1; }
+    .complaint-row { padding: 12px 0; border-bottom: 1px solid var(--gray-border); }
+    .complaint-row:last-child { border-bottom: none; }
+    .ad-card { background: var(--bg); border: 1px solid var(--gray-border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+    .ad-card-icon { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg,var(--secondary),var(--primary)); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" style="background:var(--dark);border-bottom-color:rgba(255,255,255,0.08);">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">💍</div>
+        <div class="logo-text">
+          <span class="logo-ar" style="color:var(--secondary-light);">حفلاتي</span>
+          <span class="logo-en">HAFLATI</span>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:12px;margin-right:auto;">
+        <div style="background:rgba(192,57,43,0.15);color:var(--danger);padding:5px 12px;border-radius:50px;font-size:0.8rem;font-weight:700;">
+          <i class="fa fa-shield"></i> لوحة المدير
+        </div>
+        <button id="sidebarToggle" class="hamburger" style="display:flex;" aria-label="القائمة">
+          <span style="background:white;"></span><span style="background:white;"></span><span style="background:white;"></span>
+        </button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="avatar-sm" style="background:var(--danger);">🛡️</div>
+          <span style="font-size:0.88rem;font-weight:600;color:white;">مدير النظام</span>
+        </div>
+        <a href="login.html" class="btn btn-outline btn-sm" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);">خروج</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="dashboard-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" style="background:var(--danger);">🛡️</div>
+      <h4>مدير النظام</h4>
+      <span>admin@haflati.iq</span>
+      <div class="sidebar-role-badge role-admin">مدير</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">الرئيسية</div>
+        <a href="admin-dashboard.html" class="active"><i class="fa fa-tachometer"></i> لوحة التحكم</a>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">إدارة المستخدمين</div>
+        <a href="#section-users"><i class="fa fa-users"></i> المستخدمون <span class="sidebar-badge">1,240</span></a>
+        <a href="#section-vendors"><i class="fa fa-store"></i> مزودو الخدمات <span class="sidebar-badge">48</span></a>
+        <a href="#section-approve"><i class="fa fa-user-plus"></i> طلبات الانضمام <span class="sidebar-badge">5</span></a>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">إدارة المحتوى</div>
+        <a href="#section-cats"><i class="fa fa-th-large"></i> الفئات</a>
+        <a href="#section-bookings"><i class="fa fa-calendar"></i> الحجوزات <span class="sidebar-badge">320</span></a>
+        <a href="#section-ads"><i class="fa fa-bullhorn"></i> الإعلانات المدفوعة</a>
+      </div>
+      <div class="sidebar-nav-group">
+        <div class="sidebar-nav-label">التقارير</div>
+        <a href="#section-reports"><i class="fa fa-bar-chart"></i> التقارير</a>
+        <a href="#section-complaints"><i class="fa fa-exclamation-triangle"></i> الشكاوى <span class="sidebar-badge">3</span></a>
+        <a href="#"><i class="fa fa-file-text"></i> الإشراف على المحتوى</a>
+      </div>
+      <div class="sidebar-nav-group">
+        <a href="login.html"><i class="fa fa-sign-out"></i> تسجيل الخروج</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div>
+        <h2>لوحة تحكم المدير 🛡️</h2>
+        <p>ملخص شامل لأداء المنصة والإحصاءات</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-outline btn-sm"><i class="fa fa-download"></i> تصدير التقرير</button>
+        <button class="btn btn-primary btn-sm"><i class="fa fa-bell"></i> الإشعارات</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon primary"><i class="fa fa-users"></i></div>
+        <div class="stat-info">
+          <h3>1,240</h3>
+          <p>إجمالي المستخدمين</p>
+          <div class="stat-trend trend-up"><i class="fa fa-arrow-up"></i> +34 هذا الأسبوع</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon secondary"><i class="fa fa-store"></i></div>
+        <div class="stat-info">
+          <h3>486</h3>
+          <p>مزودو الخدمات</p>
+          <div class="stat-trend trend-up"><i class="fa fa-arrow-up"></i> +12 هذا الشهر</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success"><i class="fa fa-calendar-check-o"></i></div>
+        <div class="stat-info">
+          <h3>3,218</h3>
+          <p>إجمالي الحجوزات</p>
+          <div class="stat-trend trend-up"><i class="fa fa-arrow-up"></i> +8% هذا الشهر</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon danger"><i class="fa fa-money"></i></div>
+        <div class="stat-info">
+          <h3>842K</h3>
+          <p>دينار إيرادات المنصة</p>
+          <div class="stat-trend trend-up"><i class="fa fa-arrow-up"></i> +22% هذا الشهر</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-bottom:24px;">
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-bar-chart" style="color:var(--primary)"></i> الحجوزات الشهرية</h4>
+          <select class="sort-select" style="font-size:0.8rem;padding:6px 12px;">
+            <option>2026</option><option>2025</option>
+          </select>
+        </div>
+        <div class="chart-bar-group">
+          <div class="chart-bar" style="height:60%"></div>
+          <div class="chart-bar" style="height:45%"></div>
+          <div class="chart-bar" style="height:70%"></div>
+          <div class="chart-bar" style="height:55%"></div>
+          <div class="chart-bar" style="height:80%"></div>
+          <div class="chart-bar" style="height:65%"></div>
+          <div class="chart-bar" style="height:90%"></div>
+          <div class="chart-bar" style="height:75%"></div>
+          <div class="chart-bar" style="height:100%"></div>
+          <div class="chart-bar" style="height:85%"></div>
+          <div class="chart-bar" style="height:70%"></div>
+          <div class="chart-bar" style="height:95%"></div>
+        </div>
+        <div class="chart-labels">
+          <div><div class="chart-bar-label">ينا</div></div>
+          <div><div class="chart-bar-label">فبر</div></div>
+          <div><div class="chart-bar-label">مار</div></div>
+          <div><div class="chart-bar-label">أبر</div></div>
+          <div><div class="chart-bar-label">ماي</div></div>
+          <div><div class="chart-bar-label">يون</div></div>
+          <div><div class="chart-bar-label">يول</div></div>
+          <div><div class="chart-bar-label">أغس</div></div>
+          <div><div class="chart-bar-label">سبت</div></div>
+          <div><div class="chart-bar-label">أكت</div></div>
+          <div><div class="chart-bar-label">نوف</div></div>
+          <div><div class="chart-bar-label">ديس</div></div>
+        </div>
+      </div>
+      <div class="dashboard-card">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-pie-chart" style="color:var(--primary)"></i> توزيع الفئات</h4>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:0.82rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>🏛️ قاعات الأعراس</span><span style="font-weight:700;color:var(--primary);">28%</span>
+          </div>
+          <div class="progress-bar-wrap" style="height:6px;"><div class="progress-bar" style="width:28%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>📸 التصوير</span><span style="font-weight:700;color:var(--primary);">19%</span>
+          </div>
+          <div class="progress-bar-wrap" style="height:6px;"><div class="progress-bar" style="width:19%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>💄 التجميل</span><span style="font-weight:700;color:var(--primary);">17%</span>
+          </div>
+          <div class="progress-bar-wrap" style="height:6px;"><div class="progress-bar" style="width:17%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>🌸 الديكور</span><span style="font-weight:700;color:var(--primary);">14%</span>
+          </div>
+          <div class="progress-bar-wrap" style="height:6px;"><div class="progress-bar" style="width:14%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>🍽️ الضيافة</span><span style="font-weight:700;color:var(--primary);">12%</span>
+          </div>
+          <div class="progress-bar-wrap" style="height:6px;"><div class="progress-bar" style="width:12%"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>أخرى</span><span style="font-weight:700;color:var(--primary);">10%</span>
+          </div>
+          <div class="progress-bar-wrap" style="height:6px;"><div class="progress-bar" style="width:10%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Vendor Approvals -->
+    <div class="dashboard-card" id="section-approve">
+      <div class="dashboard-card-header">
+        <h4><i class="fa fa-user-plus" style="color:var(--warning)"></i> طلبات انضمام مزودي الخدمات</h4>
+        <span class="badge badge-warning">5 طلبات جديدة</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>اسم المزود</th>
+            <th>الفئة</th>
+            <th>المدينة</th>
+            <th>تاريخ الطلب</th>
+            <th>الحالة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar-sm" style="font-size:0.8rem;">🏛️</div>قاعة الأمل الفاخرة</div></td>
+            <td>قاعة أعراس</td>
+            <td>بغداد</td>
+            <td>04/06/2026</td>
+            <td><span class="badge badge-warning">قيد المراجعة</span></td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-success btn-sm" data-action="approve" data-target="row1">موافقة</button>
+                <button class="btn btn-danger btn-sm" data-action="reject" data-target="row1">رفض</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar-sm" style="font-size:0.8rem;">📸</div>استوديو النجوم</div></td>
+            <td>تصوير وفيديو</td>
+            <td>البصرة</td>
+            <td>03/06/2026</td>
+            <td><span class="badge badge-warning">قيد المراجعة</span></td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-success btn-sm" data-action="approve">موافقة</button>
+                <button class="btn btn-danger btn-sm" data-action="reject">رفض</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar-sm" style="font-size:0.8rem;">💄</div>صالون الأناقة</div></td>
+            <td>صالون تجميل</td>
+            <td>أربيل</td>
+            <td>02/06/2026</td>
+            <td><span class="badge badge-success">نشط</span></td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-outline btn-sm" disabled>تمت الموافقة</button>
+                <button class="btn btn-danger btn-sm" data-action="delete">حذف</button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar-sm" style="font-size:0.8rem;">🎵</div>فريق النغم الذهبي</div></td>
+            <td>DJ وصوتيات</td>
+            <td>مكة</td>
+            <td>01/06/2026</td>
+            <td><span class="badge badge-warning">قيد المراجعة</span></td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-success btn-sm" data-action="approve">موافقة</button>
+                <button class="btn btn-danger btn-sm" data-action="reject">رفض</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Manage Users -->
+    <div class="dashboard-card" id="section-users">
+      <div class="dashboard-card-header">
+        <h4><i class="fa fa-users" style="color:var(--primary)"></i> إدارة المستخدمين</h4>
+        <div style="display:flex;gap:8px;">
+          <input type="text" placeholder="بحث..." style="padding:7px 12px;border:1.5px solid var(--gray-border);border-radius:var(--radius-sm);font-size:0.82rem;direction:rtl;" />
+          <button class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> إضافة مستخدم</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>المستخدم</th>
+            <th>البريد الإلكتروني</th>
+            <th>تاريخ التسجيل</th>
+            <th>الحجوزات</th>
+            <th>الحالة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar-sm">👤</div>أحمد العتيبي</div></td>
+            <td>ahmed@example.com</td>
+            <td>15/01/2026</td>
+            <td>3 حجوزات</td>
+            <td><span class="badge badge-success">نشط</span></td>
+            <td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm">تعديل</button><button class="btn btn-danger btn-sm" data-action="delete">حذف</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar-sm">👤</div>سارة الحارثي</div></td>
+            <td>sara@example.com</td>
+            <td>20/02/2026</td>
+            <td>1 حجز</td>
+            <td><span class="badge badge-success">نشط</span></td>
+            <td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm">تعديل</button><button class="btn btn-danger btn-sm" data-action="delete">حذف</button></div></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar-sm">👤</div>فاطمة الزهراني</div></td>
+            <td>fatima@example.com</td>
+            <td>05/03/2026</td>
+            <td>0 حجوزات</td>
+            <td><span class="badge badge-warning">غير نشط</span></td>
+            <td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm">تعديل</button><button class="btn btn-danger btn-sm" data-action="delete">حذف</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bookings Management -->
+    <div class="dashboard-card" id="section-bookings">
+      <div class="dashboard-card-header">
+        <h4><i class="fa fa-calendar" style="color:var(--primary)"></i> إدارة الحجوزات</h4>
+        <select class="sort-select" style="font-size:0.8rem;padding:6px 12px;">
+          <option>جميع الحجوزات</option>
+          <option>مؤكدة</option>
+          <option>قيد المراجعة</option>
+          <option>مرفوضة</option>
+        </select>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>رقم الحجز</th>
+            <th>العميل</th>
+            <th>الخدمة</th>
+            <th>تاريخ الحفل</th>
+            <th>المبلغ</th>
+            <th>الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:var(--primary);">#HF-2026-001</td>
+            <td>أحمد العتيبي</td>
+            <td>قاعة النخبة الملكية</td>
+            <td>15/03/2027</td>
+            <td>5,000,000 دينار</td>
+            <td><span class="badge badge-success">مؤكد</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--primary);">#HF-2026-002</td>
+            <td>سارة الحارثي</td>
+            <td>استوديو اللحظة الذهبية</td>
+            <td>20/04/2027</td>
+            <td>2,300,000 دينار</td>
+            <td><span class="badge badge-warning">قيد المراجعة</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--primary);">#HF-2026-003</td>
+            <td>محمد الغامدي</td>
+            <td>صالون لمسة جمال</td>
+            <td>10/05/2027</td>
+            <td>1,200,000 دينار</td>
+            <td><span class="badge badge-danger">مرفوض</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--primary);">#HF-2026-004</td>
+            <td>نورة القحطاني</td>
+            <td>أحلام الديكور</td>
+            <td>01/06/2027</td>
+            <td>3,300,000 دينار</td>
+            <td><span class="badge badge-success">مؤكد</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ads Management & Complaints -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="dashboard-card" id="section-ads">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-bullhorn" style="color:var(--accent)"></i> الإعلانات المدفوعة</h4>
+          <button class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> إضافة</button>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card-icon">🏛️</div>
+          <div style="flex:1;">
+            <div style="font-size:0.88rem;font-weight:700;color:var(--dark);">قاعة النخبة - بانر رئيسي</div>
+            <div style="font-size:0.75rem;color:var(--gray);">ينتهي 30/06/2026 · 1,000,000 دينار/شهر</div>
+          </div>
+          <span class="badge badge-success">نشط</span>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card-icon">📸</div>
+          <div style="flex:1;">
+            <div style="font-size:0.88rem;font-weight:700;color:var(--dark);">استوديو اللحظة - إعلان جانبي</div>
+            <div style="font-size:0.75rem;color:var(--gray);">ينتهي 15/07/2026 · 500,000 دينار/شهر</div>
+          </div>
+          <span class="badge badge-success">نشط</span>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card-icon">💄</div>
+          <div style="flex:1;">
+            <div style="font-size:0.88rem;font-weight:700;color:var(--dark);">صالون لمسة جمال - بريميوم</div>
+            <div style="font-size:0.75rem;color:var(--gray);">انتهى 01/06/2026</div>
+          </div>
+          <span class="badge badge-danger">منتهي</span>
+        </div>
+      </div>
+
+      <div class="dashboard-card" id="section-complaints">
+        <div class="dashboard-card-header">
+          <h4><i class="fa fa-exclamation-triangle" style="color:var(--danger)"></i> الشكاوى والبلاغات</h4>
+          <span class="badge badge-danger">3 جديدة</span>
+        </div>
+        <div class="complaint-row">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:0.85rem;font-weight:700;color:var(--dark);">شكوى من تأخر الرد</span>
+            <span class="badge badge-danger">عاجل</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--gray);margin-bottom:8px;">المستخدم: أحمد العتيبي · ضد: قاعة الأمل</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm">مراجعة</button>
+            <button class="btn btn-success btn-sm">حل الشكوى</button>
+          </div>
+        </div>
+        <div class="complaint-row">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:0.85rem;font-weight:700;color:var(--dark);">بلاغ عن محتوى مضلل</span>
+            <span class="badge badge-warning">متوسط</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--gray);margin-bottom:8px;">المستخدم: سارة الحارثي · ضد: صالون X</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm">مراجعة</button>
+            <button class="btn btn-success btn-sm">حل الشكوى</button>
+          </div>
+        </div>
+        <div class="complaint-row">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:0.85rem;font-weight:700;color:var(--dark);">طلب استرداد مبلغ</span>
+            <span class="badge badge-primary">منخفض</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--gray);margin-bottom:8px;">المستخدم: خالد المالكي · حجز #HF-005</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm">مراجعة</button>
+            <button class="btn btn-success btn-sm">حل الشكوى</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

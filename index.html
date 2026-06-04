@@ -1,0 +1,645 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حفلاتي - منصة الأعراس والمناسبات</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .planner-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .planner-preview-img { border-radius: var(--radius-xl); overflow: hidden; height: 380px; background: linear-gradient(135deg,var(--secondary-light),var(--secondary),var(--primary-light)); display:flex;align-items:center;justify-content:center;font-size:5rem; }
+    .planner-features { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+    .planner-feature { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--gray-border); }
+    .planner-feature-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg,var(--secondary),var(--primary)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0; }
+    .budget-preview-card { background: var(--white); border-radius: var(--radius-xl); padding: 36px; box-shadow: var(--shadow-lg); border: 1px solid var(--gray-border); }
+    .budget-preview-bar { margin-bottom: 12px; }
+    .budget-bar-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; color: var(--dark-2); font-weight: 500; }
+    .bar-track { height: 8px; background: var(--gray-light); border-radius: 50px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 50px; background: linear-gradient(to left, var(--primary), var(--accent)); }
+  </style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">💍</div>
+        <div class="logo-text">
+          <span class="logo-ar">حفلاتي</span>
+          <span class="logo-en">HAFLATI</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="vendors.html">مزودو الخدمات</a>
+        <a href="planner.html">منظم الأعراس</a>
+        <a href="budget.html">حاسبة الميزانية</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" id="hamburger" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">الرئيسية</a>
+  <a href="services.html">الخدمات</a>
+  <a href="vendors.html">مزودو الخدمات</a>
+  <a href="planner.html">منظم الأعراس</a>
+  <a href="budget.html">حاسبة الميزانية</a>
+  <a href="about.html">عن المنصة</a>
+  <a href="contact.html">تواصل معنا</a>
+  <div class="mobile-nav-actions">
+    <a href="login.html" class="btn btn-outline btn-sm">دخول</a>
+    <a href="login.html" class="btn btn-primary btn-sm">ابدأ الآن</a>
+  </div>
+</div>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa fa-star"></i>
+        المنصة الأولى للأعراس في العراق
+      </div>
+      <h1>ابدأ رحلة حفلك الأسطوري<br><span>من هنا</span></h1>
+      <p class="hero-desc">
+        احجز أفضل خدمات الأعراس من قاعات وتصوير وتجميل وديكور في مكان واحد.
+        نوفر لك كل ما تحتاجه ليكون يومك لا يُنسى.
+      </p>
+
+      <!-- Search Box -->
+      <div class="hero-search-box">
+        <div class="hero-search-title">
+          <i class="fa fa-search"></i>
+          ابحث عن الخدمة المثالية لك
+        </div>
+        <div class="search-fields">
+          <div class="search-field">
+            <label>المدينة</label>
+            <select>
+              <option value="">اختر المدينة</option>
+              <option>بغداد</option>
+              <option>البصرة</option>
+              <option>أربيل</option>
+              <option>النجف</option>
+              <option>كربلاء</option>
+              <option>الموصل</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>نوع الخدمة</label>
+            <select>
+              <option value="">اختر الفئة</option>
+              <option>قاعات الأعراس</option>
+              <option>التصوير والفيديو</option>
+              <option>صالونات التجميل</option>
+              <option>الديكور</option>
+              <option>DJ والصوتيات</option>
+              <option>الكوشة</option>
+              <option>المطاعم والضيافة</option>
+              <option>فساتين الزفاف</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>الميزانية التقريبية</label>
+            <select>
+              <option value="">جميع الأسعار</option>
+              <option>أقل من 2,000,000 دينار</option>
+              <option>5,000 - 12,000,000 دينار</option>
+              <option>15,000 - 30,000 دينار</option>
+              <option>أكثر من 30,000 دينار</option>
+            </select>
+          </div>
+          <button class="search-btn" onclick="window.location.href='services.html'">
+            <i class="fa fa-search"></i>
+            بحث
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">+1,200</div>
+          <div class="hero-stat-label">مزود خدمة</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">+8,500</div>
+          <div class="hero-stat-label">عرس ناجح</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">22</div>
+          <div class="hero-stat-label">مدينة</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4.9 ⭐</div>
+          <div class="hero-stat-label">تقييم العملاء</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CATEGORIES ====== -->
+<section class="section-padding" style="background: var(--white);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">الفئات</div>
+      <h2>اكتشف كل خدمات حفلك</h2>
+      <p>من الديكور إلى التصوير، نقدم لك أكثر من 12 فئة من أفضل مزودي الخدمات</p>
+    </div>
+    <div class="categories-grid reveal">
+      <a href="services.html" class="category-card">
+        <div class="category-icon">🏛️</div>
+        <h4>قاعات الأعراس</h4>
+        <span>+240 قاعة</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">📸</div>
+        <h4>التصوير والفيديو</h4>
+        <span>+180 مصور</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">💄</div>
+        <h4>صالونات التجميل</h4>
+        <span>+320 صالون</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">🌸</div>
+        <h4>الديكور</h4>
+        <span>+95 شركة</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">🎵</div>
+        <h4>DJ والصوتيات</h4>
+        <span>+75 فريق</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">👑</div>
+        <h4>الكوشة</h4>
+        <span>+60 مصمم</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">🍽️</div>
+        <h4>المطاعم والضيافة</h4>
+        <span>+140 خدمة</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">👗</div>
+        <h4>فساتين الزفاف</h4>
+        <span>+210 متجر</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">🤵</div>
+        <h4>بدلات العريس</h4>
+        <span>+90 متجر</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">🚗</div>
+        <h4>السيارات الفاخرة</h4>
+        <span>+55 شركة</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">📋</div>
+        <h4>منظمو الحفلات</h4>
+        <span>+40 منظم</span>
+      </a>
+      <a href="services.html" class="category-card">
+        <div class="category-icon">🎂</div>
+        <h4>كيك وحلويات</h4>
+        <span>+120 محل</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FEATURED VENDORS ====== -->
+<section class="section-padding">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">مميزون</div>
+      <h2>أبرز مزودي الخدمات</h2>
+      <p>اكتشف أعلى المزودين تقييماً وأكثرهم طلباً من العرائس السعيدة</p>
+    </div>
+    <div class="vendors-grid reveal">
+
+      <div class="vendor-card">
+        <div class="vendor-card-image">
+          <div class="img-placeholder">🏛️</div>
+          <div class="vendor-badge">⭐ الأعلى تقييماً</div>
+          <button class="vendor-fav-btn" aria-label="المفضلة"><i class="fa fa-heart-o"></i></button>
+        </div>
+        <div class="vendor-card-body">
+          <div class="vendor-category"><i class="fa fa-building"></i> قاعة أعراس</div>
+          <h3>قاعة النخبة الملكية</h3>
+          <div class="vendor-location"><i class="fa fa-map-marker"></i> بغداد - الكرادة</div>
+          <div class="vendor-meta">
+            <div class="vendor-rating">
+              <span class="stars">★★★★★</span>
+              <span>4.9 (128 تقييم)</span>
+            </div>
+            <div class="vendor-price">
+              <span class="from">يبدأ من</span>
+              <span class="amount">5,000,000 دينار</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vendor-card">
+        <div class="vendor-card-image">
+          <div class="img-placeholder">📸</div>
+          <div class="vendor-badge">💎 موصى به</div>
+          <button class="vendor-fav-btn" aria-label="المفضلة"><i class="fa fa-heart-o"></i></button>
+        </div>
+        <div class="vendor-card-body">
+          <div class="vendor-category"><i class="fa fa-camera"></i> تصوير وفيديو</div>
+          <h3>استوديو اللحظة الذهبية</h3>
+          <div class="vendor-location"><i class="fa fa-map-marker"></i> البصرة - الكورنيش</div>
+          <div class="vendor-meta">
+            <div class="vendor-rating">
+              <span class="stars">★★★★★</span>
+              <span>4.8 (95 تقييم)</span>
+            </div>
+            <div class="vendor-price">
+              <span class="from">يبدأ من</span>
+              <span class="amount">1,800,000 دينار</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vendor-card">
+        <div class="vendor-card-image">
+          <div class="img-placeholder">💄</div>
+          <div class="vendor-badge">🌟 شريك متميز</div>
+          <button class="vendor-fav-btn" aria-label="المفضلة"><i class="fa fa-heart-o"></i></button>
+        </div>
+        <div class="vendor-card-body">
+          <div class="vendor-category"><i class="fa fa-magic"></i> صالون تجميل</div>
+          <h3>صالون لمسة جمال</h3>
+          <div class="vendor-location"><i class="fa fa-map-marker"></i> أربيل - الجادرية</div>
+          <div class="vendor-meta">
+            <div class="vendor-rating">
+              <span class="stars">★★★★☆</span>
+              <span>4.7 (214 تقييم)</span>
+            </div>
+            <div class="vendor-price">
+              <span class="from">يبدأ من</span>
+              <span class="amount">1,200,000 دينار</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vendor-card">
+        <div class="vendor-card-image">
+          <div class="img-placeholder">🌸</div>
+          <div class="vendor-badge">⭐ الأعلى تقييماً</div>
+          <button class="vendor-fav-btn" aria-label="المفضلة"><i class="fa fa-heart-o"></i></button>
+        </div>
+        <div class="vendor-card-body">
+          <div class="vendor-category"><i class="fa fa-leaf"></i> ديكور وأزهار</div>
+          <h3>شركة أحلام الديكور</h3>
+          <div class="vendor-location"><i class="fa fa-map-marker"></i> النجف</div>
+          <div class="vendor-meta">
+            <div class="vendor-rating">
+              <span class="stars">★★★★★</span>
+              <span>5.0 (67 تقييم)</span>
+            </div>
+            <div class="vendor-price">
+              <span class="from">يبدأ من</span>
+              <span class="amount">2,500,000 دينار</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vendor-card">
+        <div class="vendor-card-image">
+          <div class="img-placeholder">🎂</div>
+          <div class="vendor-badge">💎 موصى به</div>
+          <button class="vendor-fav-btn" aria-label="المفضلة"><i class="fa fa-heart-o"></i></button>
+        </div>
+        <div class="vendor-card-body">
+          <div class="vendor-category"><i class="fa fa-birthday-cake"></i> كيك وحلويات</div>
+          <h3>مخبز الفرح العصري</h3>
+          <div class="vendor-location"><i class="fa fa-map-marker"></i> بغداد - المنصور</div>
+          <div class="vendor-meta">
+            <div class="vendor-rating">
+              <span class="stars">★★★★☆</span>
+              <span>4.6 (183 تقييم)</span>
+            </div>
+            <div class="vendor-price">
+              <span class="from">يبدأ من</span>
+              <span class="amount">500,000 دينار</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vendor-card">
+        <div class="vendor-card-image">
+          <div class="img-placeholder">🚗</div>
+          <div class="vendor-badge">🌟 شريك متميز</div>
+          <button class="vendor-fav-btn" aria-label="المفضلة"><i class="fa fa-heart-o"></i></button>
+        </div>
+        <div class="vendor-card-body">
+          <div class="vendor-category"><i class="fa fa-car"></i> سيارات فاخرة</div>
+          <h3>VIP لتأجير السيارات الفاخرة</h3>
+          <div class="vendor-location"><i class="fa fa-map-marker"></i> البصرة - العشار</div>
+          <div class="vendor-meta">
+            <div class="vendor-rating">
+              <span class="stars">★★★★★</span>
+              <span>4.9 (42 تقييم)</span>
+            </div>
+            <div class="vendor-price">
+              <span class="from">يبدأ من</span>
+              <span class="amount">1,300,000 دينار</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-24">
+      <a href="vendors.html" class="btn btn-outline btn-lg">عرض جميع مزودي الخدمات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HOW IT WORKS ====== -->
+<section class="section-padding" style="background: var(--gray-light);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">كيف تعمل المنصة</div>
+      <h2>احجز خدمتك في 4 خطوات بسيطة</h2>
+      <p>جربنا أكثر من 8,500 زوج سعيد — الدور عليك!</p>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <h4>تصفح وابحث</h4>
+        <p>استخدم محرك البحث للعثور على الخدمة المثالية حسب المدينة والفئة والميزانية</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <h4>قارن وتحقق</h4>
+        <p>اطلع على المعرض والمراجعات والباقات واختر الأنسب لك من بين الأفضل</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <h4>احجز بكل ثقة</h4>
+        <p>أرسل طلب الحجز مباشرة للمزود عبر النموذج وتواصل معه بسهولة</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <h4>استمتع بيومك</h4>
+        <p>نحن نتابع لك كل شيء حتى تتفرغ لسعادتك في يومك الاستثنائي</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PLANNER PREVIEW ====== -->
+<section class="section-padding" style="background: var(--white);">
+  <div class="container">
+    <div class="planner-preview-grid reveal">
+      <div>
+        <div class="section-label">أداة الجديدة</div>
+        <h2>منظم الأعراس الذكي</h2>
+        <p style="margin-top:12px;">لا تفوّت أي تفصيل! منظم حفلاتي يساعدك على إنشاء قائمة المهام وتتبع التقدم حتى يومك المميز.</p>
+        <div class="planner-features">
+          <div class="planner-feature">
+            <div class="planner-feature-icon"><i class="fa fa-check"></i></div>
+            <div>
+              <strong>قائمة مهام تفاعلية</strong>
+              <p style="font-size:0.82rem;margin-top:3px;">أضف مهامك وتتبع مستوى الإنجاز بشكل لحظي</p>
+            </div>
+          </div>
+          <div class="planner-feature">
+            <div class="planner-feature-icon"><i class="fa fa-calendar"></i></div>
+            <div>
+              <strong>جدولة المواعيد</strong>
+              <p style="font-size:0.82rem;margin-top:3px;">ضع مواعيد للحجوزات والمتابعة مع مزودي الخدمات</p>
+            </div>
+          </div>
+          <div class="planner-feature">
+            <div class="planner-feature-icon"><i class="fa fa-bar-chart"></i></div>
+            <div>
+              <strong>شريط التقدم المرئي</strong>
+              <p style="font-size:0.82rem;margin-top:3px;">شاهد كم أتممت من تحضيرات حفلك بالنسبة المئوية</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-24">
+          <a href="planner.html" class="btn btn-primary btn-lg">ابدأ التخطيط الآن</a>
+        </div>
+      </div>
+      <div class="planner-preview-img">💒</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BUDGET PREVIEW ====== -->
+<section class="section-padding" style="background: var(--gray-light);">
+  <div class="container">
+    <div class="planner-preview-grid reveal">
+      <div class="budget-preview-card">
+        <h4 style="margin-bottom:20px;color:var(--dark);display:flex;align-items:center;gap:8px;">
+          <i class="fa fa-calculator" style="color:var(--primary)"></i> حاسبة ميزانية الزفاف
+        </h4>
+        <div class="budget-preview-bar">
+          <div class="budget-bar-label"><span>🏛️ قاعة الأعراس</span><span>5,000,000 دينار</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:48%"></div></div>
+        </div>
+        <div class="budget-preview-bar">
+          <div class="budget-bar-label"><span>📸 التصوير</span><span>2,000,000 دينار</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:20%"></div></div>
+        </div>
+        <div class="budget-preview-bar">
+          <div class="budget-bar-label"><span>💄 التجميل</span><span>1,500,000 دينار</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:14%"></div></div>
+        </div>
+        <div class="budget-preview-bar">
+          <div class="budget-bar-label"><span>🍽️ الضيافة</span><span>1,800,000 دينار</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:18%"></div></div>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--gray-border);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:0.78rem;color:var(--gray);">إجمالي الميزانية</div>
+            <div style="font-size:1.4rem;font-weight:800;color:var(--primary);">22,000,000 دينار</div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:0.78rem;color:var(--gray);">المتبقي</div>
+            <div style="font-size:1.4rem;font-weight:800;color:var(--success);">+0 دينار</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">توفير ذكي</div>
+        <h2>حاسبة الميزانية التفاعلية</h2>
+        <p style="margin-top:12px;">ادخل ميزانيتك الكلية وخصص مبلغاً لكل خدمة — حفلاتي يحسب لك الإجمالي والمتبقي تلقائياً.</p>
+        <div class="planner-features" style="margin-top:24px;">
+          <div class="planner-feature">
+            <div class="planner-feature-icon"><i class="fa fa-money"></i></div>
+            <div><strong>تخصيص مرن</strong><p style="font-size:0.82rem;margin-top:3px;">ادخل ميزانية كل خدمة بشكل منفصل</p></div>
+          </div>
+          <div class="planner-feature">
+            <div class="planner-feature-icon"><i class="fa fa-pie-chart"></i></div>
+            <div><strong>نتائج فورية</strong><p style="font-size:0.82rem;margin-top:3px;">احصل على ملخص واضح للإنفاق والمتبقي</p></div>
+          </div>
+        </div>
+        <div class="mt-24">
+          <a href="budget.html" class="btn btn-secondary btn-lg">احسب ميزانيتك</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="section-padding" style="background: var(--white);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">آراء العملاء</div>
+      <h2>ماذا قالوا عن حفلاتي؟</h2>
+      <p>أكثر من 8,500 زوج وثقوا في حفلاتي لتنظيم أجمل يوم في حياتهم</p>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">كانت تجربتي مع حفلاتي رائعة جداً! وجدت قاعة أحلامي وحجزت المصور والصالون كله في ساعة واحدة. منصة ممتازة وسهلة الاستخدام.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👰</div>
+          <div class="testimonial-author-info">
+            <h5>سارة العتيبي</h5>
+            <div class="testimonial-stars">★★★★★</div>
+            <span>متزوجة من 6 أشهر - بغداد</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">المنصة وفّرت عليّ كثيراً من الوقت والتعب. كنت أبحث عن مصور بشكل منفرد لأسابيع، وفي حفلاتي وجدت مقارنة بين أفضل 10 مصورين في المدينة.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">🤵</div>
+          <div class="testimonial-author-info">
+            <h5>محمد الزهراني</h5>
+            <div class="testimonial-stars">★★★★★</div>
+            <span>متزوج من 3 أشهر - البصرة</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">استخدمت منظم الأعراس وحاسبة الميزانية وكانا رائعين! ساعداني على تنظيم كل شيء بدقة ولم أتجاوز الميزانية أبداً. شكراً حفلاتي!</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👩</div>
+          <div class="testimonial-author-info">
+            <h5>نورة الحارثي</h5>
+            <div class="testimonial-stars">★★★★★</div>
+            <span>متزوجة من شهر - أربيل</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <div class="section-label" style="background:rgba(255,255,255,0.15);color:var(--secondary-light);">ابدأ اليوم مجاناً</div>
+      <h2>هل أنت جاهز لحفل لا يُنسى؟</h2>
+      <p>انضم إلى آلاف الأزواج الذين يثقون في حفلاتي لجعل يومهم الأكثر استثنائية في حياتهم.</p>
+      <div class="cta-buttons">
+        <a href="login.html" class="btn btn-white btn-lg">ابدأ التخطيط الآن</a>
+        <a href="services.html" class="btn btn-outline-white btn-lg">استكشف الخدمات</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">💍</div>
+          <div class="logo-text">
+            <span class="logo-ar">حفلاتي</span>
+            <span class="logo-en">HAFLATI</span>
+          </div>
+        </a>
+        <p class="footer-desc">المنصة الأولى لخدمات الأعراس والمناسبات في جمهورية العراق. نجمع لك كل ما تحتاجه في مكان واحد.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link"><i class="fa fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fa fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa fa-snapchat"></i></a>
+          <a href="#" class="social-link"><i class="fa fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5><i class="fa fa-th-large"></i> روابط سريعة</h5>
+        <div class="footer-links">
+          <a href="index.html"><i class="fa fa-angle-left"></i> الرئيسية</a>
+          <a href="services.html"><i class="fa fa-angle-left"></i> الخدمات</a>
+          <a href="vendors.html"><i class="fa fa-angle-left"></i> مزودو الخدمات</a>
+          <a href="planner.html"><i class="fa fa-angle-left"></i> منظم الأعراس</a>
+          <a href="budget.html"><i class="fa fa-angle-left"></i> حاسبة الميزانية</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5><i class="fa fa-info-circle"></i> عن المنصة</h5>
+        <div class="footer-links">
+          <a href="about.html"><i class="fa fa-angle-left"></i> من نحن</a>
+          <a href="contact.html"><i class="fa fa-angle-left"></i> تواصل معنا</a>
+          <a href="#"><i class="fa fa-angle-left"></i> سياسة الخصوصية</a>
+          <a href="#"><i class="fa fa-angle-left"></i> شروط الاستخدام</a>
+          <a href="#"><i class="fa fa-angle-left"></i> الأسئلة الشائعة</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5><i class="fa fa-phone"></i> تواصل معنا</h5>
+        <div class="footer-links">
+          <a href="tel:+966500000000"><i class="fa fa-phone"></i> 0770-000-0000</a>
+          <a href="mailto:info@haflati.iq"><i class="fa fa-envelope"></i> info@haflati.iq</a>
+          <a href="#"><i class="fa fa-map-marker"></i> بغداد، جمهورية العراق</a>
+          <a href="#"><i class="fa fa-clock-o"></i> من 8 ص إلى 10 م</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 حفلاتي — جميع الحقوق محفوظة</span>
+        <span>صُنع بـ ❤️ في جمهورية العراق</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

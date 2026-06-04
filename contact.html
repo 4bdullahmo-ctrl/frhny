@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .contact-page { padding-top: 90px; padding-bottom: 60px; }
+    .faq-item {
+      border: 1px solid var(--gray-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--dark);
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .faq-question:hover { background: var(--gray-light); }
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+      font-size: 0.88rem;
+      color: var(--dark-2);
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding: 0 20px 16px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.3s; color: var(--primary); font-size: 1rem; }
+    .map-placeholder {
+      height: 240px;
+      background: linear-gradient(135deg, var(--gray-light), var(--secondary-light));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-top: 20px;
+      border: 1px solid var(--gray-border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="vendors.html">مزودو الخدمات</a>
+        <a href="planner.html">منظم الأعراس</a>
+        <a href="budget.html">حاسبة الميزانية</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="contact.html" class="active">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="contact.html">تواصل</a>
+  <div class="mobile-nav-actions"><a href="login.html" class="btn btn-outline btn-sm">دخول</a><a href="login.html" class="btn btn-primary btn-sm">ابدأ</a></div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label" style="background:rgba(255,255,255,0.15);color:var(--secondary-light);">تواصل معنا</div>
+    <h1>نحن هنا لمساعدتك 💬</h1>
+    <p>فريقنا متاح على مدار الساعة للإجابة على استفساراتك وتقديم المساعدة</p>
+  </div>
+</div>
+
+<div class="contact-page">
+  <div class="container">
+
+    <!-- Quick Contact Cards -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:48px;" class="reveal">
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:24px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--gray-border);">
+        <div style="width:50px;height:50px;background:rgba(122,79,60,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.3rem;">📞</div>
+        <h5 style="margin-bottom:6px;color:var(--dark);">اتصل بنا</h5>
+        <p style="font-size:0.82rem;">0770-000-0000</p>
+        <p style="font-size:0.75rem;color:var(--gray);">السبت - الخميس: 9ص - 10م</p>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:24px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--gray-border);">
+        <div style="width:50px;height:50px;background:rgba(45,122,79,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.3rem;">💬</div>
+        <h5 style="margin-bottom:6px;color:var(--dark);">واتساب</h5>
+        <p style="font-size:0.82rem;">0770-000-0000</p>
+        <p style="font-size:0.75rem;color:var(--gray);">الرد خلال 5 دقائق</p>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:24px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--gray-border);">
+        <div style="width:50px;height:50px;background:rgba(184,138,68,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.3rem;">📧</div>
+        <h5 style="margin-bottom:6px;color:var(--dark);">البريد الإلكتروني</h5>
+        <p style="font-size:0.82rem;">info@haflati.iq</p>
+        <p style="font-size:0.75rem;color:var(--gray);">الرد خلال ساعة</p>
+      </div>
+      <div style="background:var(--white);border-radius:var(--radius-lg);padding:24px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid var(--gray-border);">
+        <div style="width:50px;height:50px;background:rgba(192,57,43,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.3rem;">📍</div>
+        <h5 style="margin-bottom:6px;color:var(--dark);">موقعنا</h5>
+        <p style="font-size:0.82rem;">بغداد - المنصور</p>
+        <p style="font-size:0.75rem;color:var(--gray);">أبراج بغداد - الطابق 8</p>
+      </div>
+    </div>
+
+    <!-- Contact Form & Info -->
+    <div class="contact-layout reveal">
+
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h3>أرسل لنا رسالة</h3>
+        <p style="color:var(--gray);font-size:0.88rem;margin-bottom:24px;">سيرد عليك فريقنا خلال ساعة واحدة</p>
+        <form id="contactForm" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label class="form-label">الاسم الكامل *</label>
+              <div class="input-group">
+                <i class="fa fa-user input-icon"></i>
+                <input type="text" class="form-input" placeholder="اسمك الكامل" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">رقم الجوال *</label>
+              <div class="input-group">
+                <i class="fa fa-phone input-icon"></i>
+                <input type="tel" class="form-input" placeholder="07XX-XXX-XXXX" required>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">البريد الإلكتروني</label>
+            <div class="input-group">
+              <i class="fa fa-envelope input-icon"></i>
+              <input type="email" class="form-input" placeholder="example@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الموضوع *</label>
+            <div class="input-group">
+              <i class="fa fa-tag input-icon"></i>
+              <select class="form-input" required>
+                <option value="">اختر الموضوع</option>
+                <option>استفسار عام</option>
+                <option>مشكلة في الحجز</option>
+                <option>الانضمام كمزود خدمة</option>
+                <option>شكوى أو بلاغ</option>
+                <option>اقتراح أو ملاحظة</option>
+                <option>الدعم الفني</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">رسالتك *</label>
+            <textarea class="form-input" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            <i class="fa fa-send"></i> إرسال الرسالة
+          </button>
+        </form>
+
+        <!-- Success State -->
+        <div id="contactSuccessMsg" style="display:none;margin-top:20px;padding:20px;background:rgba(45,122,79,0.08);border:1px solid rgba(45,122,79,0.2);border-radius:var(--radius-md);text-align:center;">
+          <div style="font-size:2rem;margin-bottom:10px;">✅</div>
+          <h5 style="color:var(--success);margin-bottom:6px;">تم إرسال رسالتك بنجاح!</h5>
+          <p style="font-size:0.85rem;color:var(--gray);">سيتواصل معك فريقنا خلال ساعة واحدة.</p>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <div class="contact-info-card" style="margin-bottom:20px;">
+          <h4 style="margin-bottom:20px;color:var(--dark);">معلومات التواصل</h4>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fa fa-phone"></i></div>
+            <div>
+              <h5>الهاتف</h5>
+              <p>0770-000-0000</p>
+              <p style="font-size:0.78rem;">السبت - الخميس: 9ص - 10م</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+            <div>
+              <h5>البريد الإلكتروني</h5>
+              <p>info@haflati.iq</p>
+              <p style="font-size:0.78rem;">للشراكات: partners@haflati.iq</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon"><i class="fa fa-map-marker"></i></div>
+            <div>
+              <h5>الموقع</h5>
+              <p>بغداد - المنصور</p>
+              <p style="font-size:0.78rem;">أبراج بغداد، الطابق الثامن</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon" style="background:rgba(45,122,79,0.1);color:var(--success);"><i class="fa fa-whatsapp"></i></div>
+            <div>
+              <h5>واتساب</h5>
+              <p>0770-000-0000</p>
+              <p style="font-size:0.78rem;">الرد الفوري خلال 5 دقائق</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="contact-info-card" style="margin-bottom:20px;">
+          <h5 style="margin-bottom:16px;color:var(--dark);">تابعنا على مواقع التواصل</h5>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--gray-light);border-radius:var(--radius-sm);font-size:0.85rem;color:var(--dark-2);transition:var(--transition);" onmouseover="this.style.background='rgba(122,79,60,0.1)'" onmouseout="this.style.background='var(--gray-light)'">
+              <i class="fa fa-twitter" style="color:#1da1f2;"></i> تويتر
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--gray-light);border-radius:var(--radius-sm);font-size:0.85rem;color:var(--dark-2);transition:var(--transition);" onmouseover="this.style.background='rgba(122,79,60,0.1)'" onmouseout="this.style.background='var(--gray-light)'">
+              <i class="fa fa-instagram" style="color:#e4405f;"></i> إنستغرام
+            </a>
+            <a href="#" style="display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--gray-light);border-radius:var(--radius-sm);font-size:0.85rem;color:var(--dark-2);transition:var(--transition);" onmouseover="this.style.background='rgba(122,79,60,0.1)'" onmouseout="this.style.background='var(--gray-light)'">
+              <i class="fa fa-snapchat" style="color:#fffc00;-webkit-text-stroke:1px #ccc;"></i> سناب
+            </a>
+          </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-placeholder">
+          <div style="text-align:center;">
+            <div style="font-size:3rem;">🗺️</div>
+            <p style="font-size:0.85rem;color:var(--dark-2);margin-top:8px;">بغداد - المنصور<br>أبراج بغداد</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FAQ -->
+    <div style="margin-top:60px;" class="reveal">
+      <div class="section-header">
+        <div class="section-label">أسئلة شائعة</div>
+        <h2>الأسئلة المتكررة</h2>
+        <p>إجابات على أكثر الأسئلة شيوعاً من عملائنا</p>
+      </div>
+      <div style="max-width:720px;margin:0 auto;" id="faqList">
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>كيف يمكنني الحجز عبر المنصة؟</span>
+            <i class="fa fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">ابحث عن الخدمة التي تريدها، اضغط على "احجز الآن" واملأ نموذج الحجز. سيتواصل معك مزود الخدمة لتأكيد الحجز خلال 24 ساعة.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>هل يمكنني إلغاء الحجز؟</span>
+            <i class="fa fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">نعم، يمكنك إلغاء الحجز مجاناً حتى 14 يوماً قبل تاريخ الحفل. بعد ذلك تطبق شروط الإلغاء الخاصة بكل مزود.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>كيف أنضم كمزود خدمة؟</span>
+            <i class="fa fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">سجل في المنصة واختر "مزود خدمة"، أدخل بيانات خدمتك وانتظر موافقة الفريق. تستغرق المراجعة من 24-48 ساعة.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>هل التسجيل في حفلاتي مجاني؟</span>
+            <i class="fa fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">نعم! التسجيل والتصفح والبحث مجانية تماماً. تأخذ المنصة عمولة صغيرة فقط عند إتمام الحجز.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>كيف أتحقق من موثوقية المزودين؟</span>
+            <i class="fa fa-plus faq-icon"></i>
+          </div>
+          <div class="faq-answer">جميع مزودي الخدمات خضعوا للتحقق الكامل من فريقنا. ابحث عن شارة "موثق" في صفحة كل مزود، واقرأ التقييمات الحقيقية من عملاء سابقين.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a><p class="footer-desc">المنصة الأولى لخدمات الأعراس والمناسبات في جمهورية العراق.</p><div class="footer-social"><a href="#" class="social-link"><i class="fa fa-twitter"></i></a><a href="#" class="social-link"><i class="fa fa-instagram"></i></a><a href="#" class="social-link"><i class="fa fa-snapchat"></i></a><a href="#" class="social-link"><i class="fa fa-whatsapp"></i></a></div></div>
+      <div class="footer-col"><h5>روابط سريعة</h5><div class="footer-links"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="vendors.html">المزودون</a><a href="planner.html">المنظم</a></div></div>
+      <div class="footer-col"><h5>عن المنصة</h5><div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a></div></div>
+      <div class="footer-col"><h5>تواصل معنا</h5><div class="footer-links"><a href="#">0770-000-0000</a><a href="#">info@haflati.iq</a><a href="#">بغداد، جمهورية العراق</a></div></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span>© 2026 حفلاتي — جميع الحقوق محفوظة</span><span>صُنع بـ ❤️ في جمهورية العراق</span></div></div></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const allItems = document.querySelectorAll('.faq-item');
+    allItems.forEach(i => { if (i !== item) i.classList.remove('open'); });
+    item.classList.toggle('open');
+  }
+
+  // Override contact form submit for this page
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contactForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.style.display = 'none';
+        document.getElementById('contactSuccessMsg').style.display = 'block';
+      });
+    }
+  });
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عن حفلاتي - منصة الأعراس</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .value-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-border);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .value-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+    }
+    .value-card h4 { margin-bottom: 8px; }
+    .partner-logo {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-border);
+      font-size: 1.5rem;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--dark-2);
+      transition: var(--transition);
+    }
+    .partner-logo:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="vendors.html">مزودو الخدمات</a>
+        <a href="planner.html">منظم الأعراس</a>
+        <a href="budget.html">حاسبة الميزانية</a>
+        <a href="about.html" class="active">عن المنصة</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="about.html">عن المنصة</a>
+  <div class="mobile-nav-actions"><a href="login.html" class="btn btn-outline btn-sm">دخول</a><a href="login.html" class="btn btn-primary btn-sm">ابدأ</a></div>
+</div>
+
+<!-- ABOUT HERO -->
+<div class="about-hero">
+  <div class="container">
+    <div class="section-label" style="background:rgba(255,255,255,0.15);color:var(--secondary-light);">من نحن</div>
+    <h1>نحن حفلاتي</h1>
+    <p>رحلتنا بدأت من حلم بسيط: أن نجعل يوم كل عروس لا يُنسى ويسير بكل سلاسة.</p>
+  </div>
+</div>
+
+<!-- STORY SECTION -->
+<section class="section-padding" style="background:var(--white);">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div>
+        <div class="section-label">قصتنا</div>
+        <h2 style="margin-bottom:18px;">كيف بدأت حفلاتي؟</h2>
+        <p style="font-size:1rem;color:var(--dark-2);line-height:2;margin-bottom:16px;">
+          في عام 2022، لاحظنا مدى الصعوبة التي تواجهها العروس السعودية في العثور على الخدمات المثالية لحفل زفافها. كانت تضطر للتنقل بين عشرات الأماكن والتفاوض مع عشرات الأطراف.
+        </p>
+        <p style="font-size:1rem;color:var(--dark-2);line-height:2;margin-bottom:24px;">
+          من هنا وُلدت فكرة حفلاتي: منصة رقمية متكاملة تجمع كل خدمات الأعراس في مكان واحد، وتتيح للعروسين البحث والمقارنة والحجز بكل سهولة وأمان.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="text-align:center;padding:16px;background:var(--gray-light);border-radius:var(--radius-md);">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--primary);">2022</div>
+            <div style="font-size:0.82rem;color:var(--gray);">عام التأسيس</div>
+          </div>
+          <div style="text-align:center;padding:16px;background:var(--gray-light);border-radius:var(--radius-md);">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--primary);">22</div>
+            <div style="font-size:0.82rem;color:var(--gray);">مدينة سعودية</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img">
+        <div style="height:420px;background:linear-gradient(135deg,var(--secondary-light),var(--secondary),var(--primary-light));display:flex;align-items:center;justify-content:center;font-size:6rem;">💒</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="section-padding" style="background:var(--gray-light);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">أرقام تتكلم</div>
+      <h2>ما حققناه حتى اليوم</h2>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <div class="stat-icon primary"><i class="fa fa-heart"></i></div>
+        <div class="stat-info"><h3>8,500+</h3><p>زفاف ناجح</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon secondary"><i class="fa fa-store"></i></div>
+        <div class="stat-info"><h3>1,200+</h3><p>مزود خدمة</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success"><i class="fa fa-star"></i></div>
+        <div class="stat-info"><h3>4.9/5</h3><p>متوسط التقييم</p></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon danger"><i class="fa fa-map-marker"></i></div>
+        <div class="stat-info"><h3>22</h3><p>مدينة تخدمها حفلاتي</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section-padding" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">قيمنا</div>
+      <h2>ما الذي يميزنا؟</h2>
+      <p>نحن لا نبني منصة فحسب، بل نبني تجارب لا تُنسى</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;" class="reveal">
+      <div class="value-card">
+        <div class="value-icon">🔒</div>
+        <h4>الأمان والموثوقية</h4>
+        <p style="font-size:0.85rem;">جميع مزودي الخدمات خضعوا للتحقق الكامل قبل الانضمام للمنصة</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💎</div>
+        <h4>الجودة أولاً</h4>
+        <p style="font-size:0.85rem;">نضمن لك أعلى معايير الجودة في كل خدمة تختارها</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">❤️</div>
+        <h4>تجربة سهلة</h4>
+        <p style="font-size:0.85rem;">صمّمنا كل شيء لراحتك — من البحث وحتى الحجز في دقائق</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h4>دعم مستمر</h4>
+        <p style="font-size:0.85rem;">فريقنا معك على مدار الساعة لأي استفسار أو مساعدة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section-padding" style="background:var(--gray-light);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">فريقنا</div>
+      <h2>الأشخاص خلف حفلاتي</h2>
+      <p>فريق من الشغوفين الذين يؤمنون بأن كل حفل يستحق أن يكون استثنائياً</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💼</div>
+        <h4>عبدالله الرشيد</h4>
+        <span>المدير التنفيذي والمؤسس</span>
+        <p style="font-size:0.78rem;color:var(--gray);margin-top:8px;">رائد أعمال بخبرة 12 سنة في التقنية</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍💼</div>
+        <h4>سارة المطيري</h4>
+        <span>مديرة تجربة العملاء</span>
+        <p style="font-size:0.78rem;color:var(--gray);margin-top:8px;">متخصصة في تصميم تجارب مميزة</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <h4>يوسف الشمري</h4>
+        <span>كبير مطوري البرمجيات</span>
+        <p style="font-size:0.78rem;color:var(--gray);margin-top:8px;">خبير تقنية بخبرة 8 سنوات</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🎨</div>
+        <h4>نورة الدوسري</h4>
+        <span>مديرة التصميم والإبداع</span>
+        <p style="font-size:0.78rem;color:var(--gray);margin-top:8px;">مصممة بصرية متخصصة في UX</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="section-padding" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">شركاؤنا</div>
+      <h2>نثق بهم ويثقون بنا</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;" class="reveal">
+      <div class="partner-logo"><span>🏨</span> فندق هيلتون</div>
+      <div class="partner-logo"><span>📷</span> كانون</div>
+      <div class="partner-logo"><span>💳</span> مدى</div>
+      <div class="partner-logo"><span>🌐</span> STC</div>
+      <div class="partner-logo"><span>🎵</span> وصف</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2>كن جزءاً من رحلتنا</h2>
+      <p>سواء كنت تخطط لزفافك أو مزودًا للخدمات، حفلاتي هي الوجهة المثالية لك</p>
+      <div class="cta-buttons">
+        <a href="login.html" class="btn btn-white btn-lg">ابدأ التخطيط</a>
+        <a href="contact.html" class="btn btn-outline-white btn-lg">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a><p class="footer-desc">المنصة الأولى لخدمات الأعراس والمناسبات في جمهورية العراق.</p><div class="footer-social"><a href="#" class="social-link"><i class="fa fa-twitter"></i></a><a href="#" class="social-link"><i class="fa fa-instagram"></i></a><a href="#" class="social-link"><i class="fa fa-snapchat"></i></a></div></div>
+      <div class="footer-col"><h5>روابط سريعة</h5><div class="footer-links"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="vendors.html">المزودون</a><a href="planner.html">المنظم</a></div></div>
+      <div class="footer-col"><h5>عن المنصة</h5><div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="#">سياسة الخصوصية</a></div></div>
+      <div class="footer-col"><h5>تواصل معنا</h5><div class="footer-links"><a href="#">0770-000-0000</a><a href="#">info@haflati.iq</a><a href="#">بغداد، جمهورية العراق</a></div></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span>© 2026 حفلاتي — جميع الحقوق محفوظة</span><span>صُنع بـ ❤️ في جمهورية العراق</span></div></div></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

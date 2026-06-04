@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قاعة النخبة الملكية - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .review-card { padding: 20px 0; border-bottom: 1px solid var(--gray-border); }
+    .review-card:last-child { border-bottom: none; }
+    .review-author { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .review-author-name { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .review-date { font-size: 0.75rem; color: var(--gray); margin-top: 2px; }
+    .review-text { font-size: 0.88rem; color: var(--dark-2); line-height: 1.8; }
+    .rating-breakdown { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .rating-row { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; }
+    .rating-row-label { width: 80px; color: var(--gray); }
+    .rating-row-bar { flex: 1; height: 6px; background: var(--gray-light); border-radius: 50px; overflow: hidden; }
+    .rating-row-fill { height: 100%; background: #f5a623; border-radius: 50px; }
+    .rating-row-val { width: 30px; text-align: left; color: var(--dark-2); font-weight: 600; }
+    .info-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--gray-border); font-size: 0.9rem; }
+    .info-row:last-child { border-bottom: none; }
+    .info-row i { color: var(--primary); width: 20px; text-align: center; }
+    .info-row strong { color: var(--dark); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">💍</div>
+        <div class="logo-text">
+          <span class="logo-ar">حفلاتي</span>
+          <span class="logo-en">HAFLATI</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html" class="active">الخدمات</a>
+        <a href="vendors.html">مزودو الخدمات</a>
+        <a href="planner.html">منظم الأعراس</a>
+        <a href="budget.html">حاسبة الميزانية</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav">
+  <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a>
+  <div class="mobile-nav-actions"><a href="login.html" class="btn btn-outline btn-sm">دخول</a><a href="login.html" class="btn btn-primary btn-sm">ابدأ الآن</a></div>
+</div>
+
+<div class="container">
+  <!-- Breadcrumb -->
+  <div style="padding-top:90px;padding-bottom:16px;font-size:0.82rem;color:var(--gray);display:flex;align-items:center;gap:6px;">
+    <a href="index.html" style="color:var(--primary);">الرئيسية</a>
+    <i class="fa fa-angle-left"></i>
+    <a href="services.html" style="color:var(--primary);">الخدمات</a>
+    <i class="fa fa-angle-left"></i>
+    <span>قاعة النخبة الملكية</span>
+  </div>
+
+  <div class="service-detail-layout">
+
+    <!-- LEFT: Details -->
+    <div>
+      <!-- Gallery -->
+      <div class="gallery-main">
+        <div class="img-placeholder" style="font-size:6rem;height:100%;">🏛️</div>
+      </div>
+      <div class="gallery-thumbs">
+        <div class="gallery-thumb active">
+          <div class="img-placeholder" style="font-size:2rem;">🏛️</div>
+        </div>
+        <div class="gallery-thumb">
+          <div class="img-placeholder" style="font-size:2rem;">🌸</div>
+        </div>
+        <div class="gallery-thumb">
+          <div class="img-placeholder" style="font-size:2rem;">💡</div>
+        </div>
+        <div class="gallery-thumb">
+          <div class="img-placeholder" style="font-size:2rem;">👑</div>
+        </div>
+        <div class="gallery-thumb">
+          <div class="img-placeholder" style="font-size:2rem;">🍽️</div>
+        </div>
+      </div>
+
+      <!-- Title & Rating -->
+      <div style="margin-top:24px;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="vendor-category" style="margin-bottom:8px;font-size:0.85rem;"><i class="fa fa-building"></i> قاعة أعراس</div>
+            <h1 style="font-size:1.8rem;margin-bottom:10px;">قاعة النخبة الملكية</h1>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;color:var(--gray);font-size:0.88rem;">
+                <i class="fa fa-map-marker" style="color:var(--primary);"></i>
+                بغداد - الكرادة
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="color:#f5a623;">★★★★★</span>
+                <strong>4.9</strong>
+                <span style="color:var(--gray);font-size:0.82rem;">(128 تقييم)</span>
+              </div>
+              <div class="badge badge-success"><i class="fa fa-check-circle"></i> موثق</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm"><i class="fa fa-heart-o"></i> حفظ</button>
+            <button class="btn btn-outline btn-sm"><i class="fa fa-share"></i> مشاركة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div style="margin-bottom:24px;">
+        <span class="tag">سعة 500 ضيف</span>
+        <span class="tag">10 ساعات</span>
+        <span class="tag">ديكور شامل</span>
+        <span class="tag">كوشة فاخرة</span>
+        <span class="tag">بوفيه</span>
+        <span class="tag">موقف سيارات</span>
+        <span class="tag">واي فاي</span>
+      </div>
+
+      <!-- Description -->
+      <div class="dashboard-card">
+        <h4 style="margin-bottom:14px;color:var(--dark);">عن قاعة النخبة الملكية</h4>
+        <p style="color:var(--dark-2);line-height:2;font-size:0.92rem;">
+          قاعة النخبة الملكية من أفخم وأرقى قاعات الأعراس في مدينة بغداد. تتميز بتصميمها الفريد الذي يجمع بين الأصالة العربية واللمسات العصرية، مما يجعلها الاختيار الأمثل لإقامة حفل زفاف لا يُنسى.
+        </p>
+        <p style="color:var(--dark-2);line-height:2;font-size:0.92rem;margin-top:12px;">
+          تتسع القاعة لأكثر من 500 ضيف، وتضم أحدث أنظمة الصوت والإضاءة، إلى جانب خدمات ضيافة متكاملة يقدمها فريق متخصص يعمل باحترافية عالية. الموقع استراتيجي في قلب النزهة مع توفر موقف سيارات واسع.
+        </p>
+      </div>
+
+      <!-- Vendor Info -->
+      <div class="dashboard-card" style="margin-top:24px;">
+        <h4 style="margin-bottom:16px;color:var(--dark);">معلومات المزود</h4>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+          <div class="sidebar-avatar" style="width:64px;height:64px;font-size:1.5rem;background:linear-gradient(135deg,var(--secondary),var(--primary));">🏛️</div>
+          <div>
+            <h5 style="font-size:1rem;color:var(--dark);margin-bottom:4px;">شركة النخبة للفعاليات</h5>
+            <div style="font-size:0.82rem;color:var(--gray);margin-bottom:6px;">عضو منذ 2020 · 128 تقييم · 4.9 متوسط</div>
+            <span class="badge badge-success"><i class="fa fa-shield"></i> موثق ومعتمد</span>
+          </div>
+        </div>
+        <div class="info-row"><i class="fa fa-phone"></i><strong>الهاتف:</strong><span>0770-123-4567</span></div>
+        <div class="info-row"><i class="fa fa-clock-o"></i><strong>ساعات العمل:</strong><span>يومياً من 9 ص حتى 11 م</span></div>
+        <div class="info-row"><i class="fa fa-calendar"></i><strong>الحجز المبكر:</strong><span>يُفضل الحجز قبل 6 أشهر</span></div>
+        <div class="info-row"><i class="fa fa-reply"></i><strong>وقت الرد المعتاد:</strong><span>خلال ساعة</span></div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="dashboard-card" style="margin-top:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <h4 style="color:var(--dark);">التقييمات والمراجعات</h4>
+          <div style="text-align:center;">
+            <div style="font-size:2.5rem;font-weight:800;color:var(--primary);">4.9</div>
+            <div class="stars-row">★★★★★</div>
+            <div style="font-size:0.78rem;color:var(--gray);">128 تقييم</div>
+          </div>
+        </div>
+
+        <div class="rating-breakdown">
+          <div class="rating-row">
+            <span class="rating-row-label">الجودة</span>
+            <div class="rating-row-bar"><div class="rating-row-fill" style="width:95%"></div></div>
+            <span class="rating-row-val">4.8</span>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">الخدمة</span>
+            <div class="rating-row-bar"><div class="rating-row-fill" style="width:98%"></div></div>
+            <span class="rating-row-val">4.9</span>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">الموقع</span>
+            <div class="rating-row-bar"><div class="rating-row-fill" style="width:90%"></div></div>
+            <span class="rating-row-val">4.5</span>
+          </div>
+          <div class="rating-row">
+            <span class="rating-row-label">القيمة</span>
+            <div class="rating-row-bar"><div class="rating-row-fill" style="width:93%"></div></div>
+            <span class="rating-row-val">4.7</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-author">
+            <div class="avatar-sm">👰</div>
+            <div>
+              <div class="review-author-name">سارة العتيبي</div>
+              <div class="review-date">مارس 2026 · ★★★★★</div>
+            </div>
+          </div>
+          <p class="review-text">قاعة رائعة جداً! الديكور كان خيالياً والخدمة احترافية. الموظفون كانوا متعاونين وحرصوا على راحة جميع الضيوف. سأوصي بها لجميع العرائس بدون تردد.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-author">
+            <div class="avatar-sm">🤵</div>
+            <div>
+              <div class="review-author-name">خالد الزهراني</div>
+              <div class="review-date">يناير 2026 · ★★★★★</div>
+            </div>
+          </div>
+          <p class="review-text">تجربة لا تُنسى بكل المقاييس. من لحظة الدخول حتى النهاية كل شيء كان على أعلى مستوى. نظام الصوت والإضاءة رائع والمطبخ ممتاز.</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-author">
+            <div class="avatar-sm">👩</div>
+            <div>
+              <div class="review-author-name">نورة الحارثي</div>
+              <div class="review-date">نوفمبر 2025 · ★★★★☆</div>
+            </div>
+          </div>
+          <p class="review-text">قاعة ممتازة وأسعار معقولة مقارنة بالمنافسين. الموقع سهل الوصول ويتوفر موقف سيارات كبير. فريق العمل متعاون جداً.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Booking Card -->
+    <div>
+      <div class="booking-card">
+        <div class="booking-card-price">
+          <div class="from">يبدأ من</div>
+          <div class="amount">1,500,000 دينار</div>
+          <div style="font-size:0.78rem;color:var(--gray);">للحفلة الكاملة</div>
+        </div>
+
+        <div class="package-tabs">
+          <button class="package-tab active" data-pkg="basic">أساسية</button>
+          <button class="package-tab" data-pkg="standard">فضية</button>
+          <button class="package-tab" data-pkg="premium">ذهبية</button>
+        </div>
+
+        <div style="margin-bottom:16px;font-size:0.85rem;color:var(--dark-2);line-height:2;">
+          <div>✓ مدة 4 ساعات</div>
+          <div>✓ سعة 150 ضيف</div>
+          <div>✓ إضاءة أساسية</div>
+          <div>✓ موقف سيارات</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">تاريخ الحفل</label>
+          <input type="date" class="form-input">
+        </div>
+
+        <div style="margin-bottom:16px;padding:12px;background:var(--gray-light);border-radius:var(--radius-sm);">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+            <span>سعر الباقة</span><span>1,500,000 دينار</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:6px;">
+            <span>رسوم الخدمة</span><span>75,000 دينار</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--dark);padding-top:8px;border-top:1px solid var(--gray-border);">
+            <span>الإجمالي</span><span>1,575,000 دينار</span>
+          </div>
+        </div>
+
+        <a href="booking.html" class="btn btn-primary btn-full btn-lg">
+          <i class="fa fa-calendar-plus-o"></i> طلب حجز
+        </a>
+        <a href="chat.html" class="btn btn-outline btn-full btn-sm mt-8">
+          <i class="fa fa-comments"></i> تواصل مع المزود
+        </a>
+
+        <div style="margin-top:16px;text-align:center;font-size:0.78rem;color:var(--gray);">
+          <i class="fa fa-shield"></i> حجزك محمي بضمان حفلاتي
+        </div>
+      </div>
+
+      <!-- Quick Info -->
+      <div class="booking-card" style="margin-top:16px;">
+        <h5 style="margin-bottom:14px;color:var(--dark);">معلومات سريعة</h5>
+        <div class="info-row" style="font-size:0.83rem;"><i class="fa fa-users"></i><span>سعة تصل إلى 500 ضيف</span></div>
+        <div class="info-row" style="font-size:0.83rem;"><i class="fa fa-map-marker"></i><span>بغداد - الكرادة</span></div>
+        <div class="info-row" style="font-size:0.83rem;"><i class="fa fa-car"></i><span>موقف سيارات مجاني</span></div>
+        <div class="info-row" style="font-size:0.83rem;"><i class="fa fa-wifi"></i><span>واي فاي مجاني</span></div>
+        <div class="info-row" style="font-size:0.83rem;"><i class="fa fa-snowflake-o"></i><span>تكييف مركزي</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+        <p class="footer-desc">المنصة الأولى لخدمات الأعراس.</p>
+      </div>
+      <div class="footer-col"><h5>روابط سريعة</h5><div class="footer-links"><a href="services.html">الخدمات</a><a href="vendors.html">المزودون</a></div></div>
+      <div class="footer-col"><h5>عن المنصة</h5><div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></div></div>
+      <div class="footer-col"><h5>تواصل</h5><div class="footer-links"><a href="#">0770-000-0000</a></div></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span>© 2026 حفلاتي</span><span>صُنع بـ ❤️ في العراق</span></div></div></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

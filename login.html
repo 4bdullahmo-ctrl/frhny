@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .auth-page { min-height: 100vh; }
+    .demo-hint {
+      background: rgba(122,79,60,0.07);
+      border: 1px solid rgba(122,79,60,0.15);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      color: var(--dark-2);
+      margin-bottom: 20px;
+    }
+    .demo-hint h6 { font-size: 0.82rem; color: var(--primary); margin-bottom: 8px; }
+    .demo-hint table { width: 100%; border-collapse: collapse; }
+    .demo-hint td { padding: 3px 6px; }
+    .demo-hint td:first-child { font-weight: 700; color: var(--dark); }
+  </style>
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- Left decorative panel -->
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <div class="auth-left-icon">💍</div>
+      <h2>مرحباً بك في حفلاتي</h2>
+      <p>المنصة الأولى لخدمات الأعراس والمناسبات في جمهورية العراق</p>
+      <div style="margin-top:36px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);padding:14px 18px;border-radius:14px;">
+          <span style="font-size:1.5rem;">🏛️</span>
+          <div style="text-align:right;">
+            <div style="color:white;font-weight:700;font-size:0.9rem;">+1,200 مزود خدمة</div>
+            <div style="color:rgba(255,255,255,0.65);font-size:0.78rem;">في 22 مدينة سعودية</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);padding:14px 18px;border-radius:14px;">
+          <span style="font-size:1.5rem;">⭐</span>
+          <div style="text-align:right;">
+            <div style="color:white;font-weight:700;font-size:0.9rem;">4.9/5 تقييم العملاء</div>
+            <div style="color:rgba(255,255,255,0.65);font-size:0.78rem;">من أكثر من 8,500 زوج سعيد</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);padding:14px 18px;border-radius:14px;">
+          <span style="font-size:1.5rem;">🔒</span>
+          <div style="text-align:right;">
+            <div style="color:white;font-weight:700;font-size:0.9rem;">منصة موثوقة وآمنة</div>
+            <div style="color:rgba(255,255,255,0.65);font-size:0.78rem;">بياناتك وحجوزاتك محمية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <a href="index.html" class="logo" style="margin-bottom:28px;display:inline-flex;">
+        <div class="logo-icon">💍</div>
+        <div class="logo-text">
+          <span class="logo-ar">حفلاتي</span>
+          <span class="logo-en">HAFLATI</span>
+        </div>
+      </a>
+
+      <h3>تسجيل الدخول</h3>
+      <p class="auth-subtitle">أدخل بياناتك للوصول إلى حسابك</p>
+
+      <!-- Role quick-select tabs -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" data-role="user">👤 مستخدم</button>
+        <button class="tab-btn" data-role="vendor">🏪 مزود خدمة</button>
+        <button class="tab-btn" data-role="admin">🛡️ مدير</button>
+      </div>
+
+      <!-- Demo credentials hint -->
+      <div class="demo-hint">
+        <h6><i class="fa fa-info-circle"></i> بيانات تجريبية للعرض</h6>
+        <table>
+          <tr><td>مستخدم:</td><td>user / user123</td></tr>
+          <tr><td>مزود خدمة:</td><td>vendor / vendor123</td></tr>
+          <tr><td>مدير النظام:</td><td>admin / admin123</td></tr>
+        </table>
+      </div>
+
+      <!-- Error message -->
+      <div class="error-msg" id="errorMsg">
+        <i class="fa fa-exclamation-circle"></i>
+        اسم المستخدم أو كلمة المرور غير صحيحة. يرجى المحاولة مجدداً.
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="username">اسم المستخدم</label>
+          <div class="input-group">
+            <i class="fa fa-user input-icon"></i>
+            <input
+              type="text"
+              id="username"
+              class="form-input"
+              placeholder="أدخل اسم المستخدم"
+              autocomplete="username"
+              value="user"
+            >
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">كلمة المرور</label>
+          <div class="input-group">
+            <i class="fa fa-lock input-icon"></i>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="أدخل كلمة المرور"
+              autocomplete="current-password"
+              value="user123"
+            >
+          </div>
+        </div>
+        <div class="form-options">
+          <label class="form-check">
+            <input type="checkbox" checked>
+            تذكرني
+          </label>
+          <a href="#" class="forgot-link">نسيت كلمة المرور؟</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="fa fa-sign-in"></i>
+          دخول
+        </button>
+      </form>
+
+      <div class="auth-divider">أو</div>
+
+      <div style="text-align:center;font-size:0.85rem;color:var(--gray);">
+        ليس لديك حساب؟
+        <a href="#" style="color:var(--primary);font-weight:700;margin-right:4px;">إنشاء حساب جديد</a>
+      </div>
+
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--gray-border);text-align:center;">
+        <a href="index.html" style="color:var(--gray);font-size:0.82rem;">
+          <i class="fa fa-arrow-right"></i>
+          العودة إلى الصفحة الرئيسية
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+

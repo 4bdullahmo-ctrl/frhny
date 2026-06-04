@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منظم الأعراس - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .planner-page { padding-top: 90px; padding-bottom: 60px; }
+    .task-category-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 20px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .task-priority {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+    .priority-high { background: rgba(192,57,43,0.1); color: var(--danger); }
+    .priority-medium { background: rgba(230,126,34,0.1); color: var(--warning); }
+    .priority-low { background: rgba(45,122,79,0.1); color: var(--success); }
+    .wedding-date-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      color: white;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 16px; }
+    .countdown-item { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 12px; }
+    .countdown-num { font-size: 2rem; font-weight: 800; color: var(--secondary-light); }
+    .countdown-label { font-size: 0.72rem; color: rgba(255,255,255,0.75); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="vendors.html">مزودو الخدمات</a>
+        <a href="planner.html" class="active">منظم الأعراس</a>
+        <a href="budget.html">حاسبة الميزانية</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="planner.html">المنظم</a>
+  <div class="mobile-nav-actions"><a href="login.html" class="btn btn-outline btn-sm">دخول</a></div>
+</div>
+
+<div class="planner-page">
+  <div class="container">
+
+    <!-- Page Header -->
+    <div style="margin-bottom:32px;">
+      <div class="section-label">أدوات التخطيط</div>
+      <h2 style="margin-bottom:8px;">منظم الأعراس الذكي 📋</h2>
+      <p>خطط لكل تفصيل في حفلك وتتبع تقدمك حتى يومك الاستثنائي</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;">
+
+      <!-- Main Checklist -->
+      <div>
+
+        <!-- Progress Card -->
+        <div class="dashboard-card" style="margin-bottom:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h4 style="color:var(--dark);">نسبة الإنجاز الكلية</h4>
+            <span id="progressText" style="font-size:0.9rem;font-weight:700;color:var(--primary);">62% مكتمل (5 من 8)</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar" style="width:62%"></div>
+          </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <div class="dashboard-card" style="margin-bottom:24px;">
+          <h4 style="margin-bottom:16px;color:var(--dark);display:flex;align-items:center;gap:8px;">
+            <i class="fa fa-plus-circle" style="color:var(--primary)"></i> إضافة مهمة جديدة
+          </h4>
+          <form id="addTaskForm" class="add-task-form">
+            <input type="text" id="newTask" class="add-task-input" placeholder="اكتب المهمة الجديدة هنا...">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa fa-plus"></i> إضافة
+            </button>
+          </form>
+        </div>
+
+        <!-- Task List -->
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <h4 style="color:var(--dark);display:flex;align-items:center;gap:8px;">
+              <i class="fa fa-list-ul" style="color:var(--primary)"></i> قائمة المهام
+            </h4>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="markAllDone()">اكتمال الكل</button>
+              <button class="btn btn-outline btn-sm" onclick="clearDone()">حذف المكتملة</button>
+            </div>
+          </div>
+          <div id="taskList"></div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel -->
+      <div>
+
+        <!-- Wedding Date Countdown -->
+        <div class="wedding-date-card">
+          <div style="font-size:2rem;margin-bottom:8px;">💍</div>
+          <h4 style="color:white;margin-bottom:4px;">تاريخ حفل الزفاف</h4>
+          <div style="font-size:1.1rem;font-weight:700;color:var(--secondary-light);">15 مارس 2027</div>
+          <div class="countdown-grid">
+            <div class="countdown-item">
+              <div class="countdown-num">284</div>
+              <div class="countdown-label">يوم</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num">9</div>
+              <div class="countdown-label">شهر</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num">1</div>
+              <div class="countdown-label">أسبوع</div>
+            </div>
+            <div class="countdown-item">
+              <div class="countdown-num">4</div>
+              <div class="countdown-label">ساعة</div>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <label style="color:rgba(255,255,255,0.8);font-size:0.82rem;display:block;margin-bottom:6px;">تحديث تاريخ الحفل</label>
+            <input type="date" class="form-input" style="text-align:center;font-weight:700;">
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="dashboard-card" style="margin-bottom:16px;">
+          <h5 style="margin-bottom:14px;color:var(--dark);">ملخص المهام</h5>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:0.85rem;">
+            <div style="display:flex;justify-content:space-between;">
+              <span>✅ مكتملة</span><strong style="color:var(--success);">5 مهام</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span>⏳ قيد التنفيذ</span><strong style="color:var(--warning);">2 مهام</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span>📌 لم تبدأ</span><strong style="color:var(--gray);">1 مهمة</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggested Tasks -->
+        <div class="dashboard-card">
+          <h5 style="margin-bottom:14px;color:var(--dark);display:flex;align-items:center;gap:8px;">
+            <i class="fa fa-lightbulb-o" style="color:var(--accent)"></i> مهام مقترحة
+          </h5>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--gray-border);">
+              <span style="font-size:0.82rem;color:var(--dark-2);">اختيار بوكيه العرائس</span>
+              <button class="btn btn-outline btn-sm" style="font-size:0.72rem;padding:4px 10px;" onclick="addSuggested(this, 'اختيار بوكيه العرائس')">+ إضافة</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--gray-border);">
+              <span style="font-size:0.82rem;color:var(--dark-2);">إرسال بطاقات الدعوة</span>
+              <button class="btn btn-outline btn-sm" style="font-size:0.72rem;padding:4px 10px;" onclick="addSuggested(this, 'إرسال بطاقات الدعوة')">+ إضافة</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--gray-border);">
+              <span style="font-size:0.82rem;color:var(--dark-2);">اختيار كيكة الزفاف</span>
+              <button class="btn btn-outline btn-sm" style="font-size:0.72rem;padding:4px 10px;" onclick="addSuggested(this, 'اختيار كيكة الزفاف')">+ إضافة</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--gray-border);">
+              <span style="font-size:0.82rem;color:var(--dark-2);">ترتيب برنامج الحفل</span>
+              <button class="btn btn-outline btn-sm" style="font-size:0.72rem;padding:4px 10px;" onclick="addSuggested(this, 'ترتيب برنامج الحفل')">+ إضافة</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--gray-border);">
+              <span style="font-size:0.82rem;color:var(--dark-2);">شهر العسل - الحجز</span>
+              <button class="btn btn-outline btn-sm" style="font-size:0.72rem;padding:4px 10px;" onclick="addSuggested(this, 'شهر العسل - الحجز')">+ إضافة</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a><p class="footer-desc">المنصة الأولى لخدمات الأعراس.</p></div>
+      <div class="footer-col"><h5>روابط</h5><div class="footer-links"><a href="services.html">الخدمات</a><a href="planner.html">المنظم</a></div></div>
+      <div class="footer-col"><h5>عن المنصة</h5><div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></div></div>
+      <div class="footer-col"><h5>تواصل</h5><div class="footer-links"><a href="#">0770-000-0000</a></div></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span>© 2026 حفلاتي</span><span>صُنع بـ ❤️ في العراق</span></div></div></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  function markAllDone() {
+    const tasks = document.querySelectorAll('.checklist-item:not(.done)');
+    tasks.forEach(item => {
+      const id = parseInt(item.dataset.id);
+      if (typeof toggleTask === 'function') toggleTask(id);
+    });
+  }
+  function clearDone() {
+    const done = document.querySelectorAll('.checklist-item.done');
+    done.forEach(item => {
+      const id = parseInt(item.dataset.id);
+      if (typeof deleteTask === 'function') deleteTask(id);
+    });
+  }
+  function addSuggested(btn, text) {
+    const input = document.getElementById('newTask');
+    const form = document.getElementById('addTaskForm');
+    input.value = text;
+    form.dispatchEvent(new Event('submit'));
+    btn.textContent = '✓ تمت الإضافة';
+    btn.disabled = true;
+    btn.style.color = 'var(--success)';
+    btn.style.borderColor = 'var(--success)';
+  }
+</script>
+</body>
+</html>
+
+

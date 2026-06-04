@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مزودو الخدمات - حفلاتي</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .vendors-page { padding-top: 90px; padding-bottom: 60px; }
+    .city-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .city-tab { padding: 8px 18px; border: 1.5px solid var(--gray-border); border-radius: 50px; font-size: 0.85rem; cursor: pointer; transition: var(--transition); color: var(--dark-2); background: var(--white); }
+    .city-tab:hover, .city-tab.active { border-color: var(--primary); color: var(--primary); background: rgba(122,79,60,0.06); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="vendors.html" class="active">مزودو الخدمات</a>
+        <a href="planner.html">منظم الأعراس</a>
+        <a href="budget.html">حاسبة الميزانية</a>
+        <a href="about.html">عن المنصة</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn-login">دخول</a>
+        <a href="login.html" class="btn-register">ابدأ الآن</a>
+        <button class="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="vendors.html">المزودون</a>
+  <div class="mobile-nav-actions"><a href="login.html" class="btn btn-outline btn-sm">دخول</a><a href="login.html" class="btn btn-primary btn-sm">ابدأ</a></div>
+</div>
+
+<div class="vendors-page">
+  <div class="container">
+
+    <div style="margin-bottom:28px;">
+      <div class="section-label">استكشف</div>
+      <h2 style="margin-bottom:8px;">مزودو الخدمات</h2>
+      <p>اختر من بين أفضل المزودين في مدينتك</p>
+    </div>
+
+    <!-- City Tabs -->
+    <div class="city-tabs">
+      <div class="city-tab active">جميع المدن</div>
+      <div class="city-tab">بغداد</div>
+      <div class="city-tab">البصرة</div>
+      <div class="city-tab">أربيل</div>
+      <div class="city-tab">النجف</div>
+      <div class="city-tab">كربلاء</div>
+      <div class="city-tab">الموصل</div>
+    </div>
+
+    <div class="vendors-page-layout">
+
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h4 style="font-size:0.95rem;">تصفية</h4>
+          <button style="background:none;border:none;color:var(--primary);font-size:0.8rem;cursor:pointer;font-weight:600;">إعادة</button>
+        </div>
+        <div class="filter-section">
+          <h5><i class="fa fa-th-large"></i> الفئة</h5>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox" checked> الكل</label>
+            <label class="filter-option"><input type="checkbox"> قاعات الأعراس</label>
+            <label class="filter-option"><input type="checkbox"> التصوير والفيديو</label>
+            <label class="filter-option"><input type="checkbox"> صالونات التجميل</label>
+            <label class="filter-option"><input type="checkbox"> الديكور</label>
+            <label class="filter-option"><input type="checkbox"> الكوشة</label>
+            <label class="filter-option"><input type="checkbox"> DJ والصوتيات</label>
+            <label class="filter-option"><input type="checkbox"> الضيافة</label>
+            <label class="filter-option"><input type="checkbox"> فساتين الزفاف</label>
+            <label class="filter-option"><input type="checkbox"> كيك وحلويات</label>
+            <label class="filter-option"><input type="checkbox"> سيارات فاخرة</label>
+          </div>
+        </div>
+        <div class="filter-section">
+          <h5><i class="fa fa-star"></i> التقييم</h5>
+          <div class="filter-options">
+            <label class="filter-option"><input type="radio" name="rating"> ★★★★★ فقط</label>
+            <label class="filter-option"><input type="radio" name="rating"> ★★★★ وأعلى</label>
+            <label class="filter-option"><input type="radio" name="rating" checked> الكل</label>
+          </div>
+        </div>
+        <div class="filter-section">
+          <h5><i class="fa fa-money"></i> نطاق السعر</h5>
+          <div class="price-range-inputs">
+            <input type="number" placeholder="من" class="form-input">
+            <input type="number" placeholder="إلى" class="form-input">
+          </div>
+        </div>
+        <div class="filter-section">
+          <h5><i class="fa fa-certificate"></i> مميزات</h5>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> موثق</label>
+            <label class="filter-option"><input type="checkbox"> موصى به</label>
+            <label class="filter-option"><input type="checkbox"> متاح للحجز الفوري</label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full mt-8"><i class="fa fa-filter"></i> تطبيق الفلتر</button>
+      </aside>
+
+      <!-- Vendors Grid -->
+      <div>
+        <div class="services-toolbar">
+          <div class="services-search">
+            <span class="services-search-icon"><i class="fa fa-search"></i></span>
+            <input type="text" placeholder="ابحث عن مزود...">
+          </div>
+          <select class="sort-select">
+            <option>الأعلى تقييماً</option>
+            <option>الأقل سعراً</option>
+            <option>الأكثر طلباً</option>
+          </select>
+        </div>
+
+        <div style="font-size:0.85rem;color:var(--gray);margin-bottom:16px;">عرض 12 من 486 مزود</div>
+
+        <div class="vendors-grid">
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">🏛️</div>
+              <div class="vendor-badge">⭐ الأعلى تقييماً</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-building"></i> قاعة أعراس</div>
+              <h3>قاعة النخبة الملكية</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> بغداد - النزهة</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★★</span><span>4.9 (128)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">5,000,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">📸</div>
+              <div class="vendor-badge">💎 موصى به</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-camera"></i> تصوير وفيديو</div>
+              <h3>استوديو اللحظة الذهبية</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> البصرة - الشاطئ</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★★</span><span>4.8 (95)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">1,800,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">💄</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-magic"></i> صالون تجميل</div>
+              <h3>صالون لمسة جمال</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> أربيل - الفيصلية</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★☆</span><span>4.7 (214)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">1,200,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">🌸</div>
+              <div class="vendor-badge">⭐ الأعلى تقييماً</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-leaf"></i> ديكور</div>
+              <h3>شركة أحلام الديكور</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> النجف</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★★</span><span>5.0 (67)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">2,500,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">🎂</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-birthday-cake"></i> كيك وحلويات</div>
+              <h3>مخبز الفرح العصري</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> بغداد - العليا</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★☆</span><span>4.6 (183)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">500,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">🚗</div>
+              <div class="vendor-badge">🌟 شريك متميز</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-car"></i> سيارات فاخرة</div>
+              <h3>VIP لتأجير السيارات</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> البصرة - الحمراء</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★★</span><span>4.9 (42)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">1,300,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">🎵</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-music"></i> DJ وصوتيات</div>
+              <h3>فريق النغم الذهبي</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> بغداد</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★☆</span><span>4.5 (88)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">800,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">👗</div>
+              <div class="vendor-badge">💎 موصى به</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-shopping-bag"></i> فساتين الزفاف</div>
+              <h3>بوتيك سحر العرائس</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> بغداد - المحمدية</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★★</span><span>4.8 (156)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">2,000,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-card">
+            <div class="vendor-card-image">
+              <div class="img-placeholder" style="font-size:4rem;height:100%;">👑</div>
+              <button class="vendor-fav-btn"><i class="fa fa-heart-o"></i></button>
+            </div>
+            <div class="vendor-card-body">
+              <div class="vendor-category"><i class="fa fa-star"></i> الكوشة</div>
+              <h3>أتيليه الكوشة الملكية</h3>
+              <div class="vendor-location"><i class="fa fa-map-marker"></i> أربيل</div>
+              <div class="vendor-meta">
+                <div class="vendor-rating"><span class="stars">★★★★★</span><span>4.9 (73)</span></div>
+                <div class="vendor-price"><span class="from">من</span><span class="amount">1,700,000 دينار</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:36px;">
+          <button class="btn btn-outline btn-sm" disabled><i class="fa fa-chevron-right"></i></button>
+          <button class="btn btn-primary btn-sm">1</button>
+          <button class="btn btn-outline btn-sm">2</button>
+          <button class="btn btn-outline btn-sm">3</button>
+          <button class="btn btn-outline btn-sm"><i class="fa fa-chevron-left"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon">💍</div><div class="logo-text"><span class="logo-ar">حفلاتي</span><span class="logo-en">HAFLATI</span></div></a><p class="footer-desc">المنصة الأولى لخدمات الأعراس.</p></div>
+      <div class="footer-col"><h5>روابط</h5><div class="footer-links"><a href="services.html">الخدمات</a><a href="vendors.html">المزودون</a></div></div>
+      <div class="footer-col"><h5>عن المنصة</h5><div class="footer-links"><a href="about.html">من نحن</a><a href="contact.html">تواصل</a></div></div>
+      <div class="footer-col"><h5>تواصل</h5><div class="footer-links"><a href="#">0770-000-0000</a></div></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.08);"><div class="container"><div class="footer-bottom"><span>© 2026 حفلاتي</span><span>صُنع بـ ❤️ في العراق</span></div></div></div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
